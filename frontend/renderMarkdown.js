@@ -60,8 +60,11 @@ renderer.link = (href, title, text) => {
     return superLink(href, title, text);
   }
   var seg = href.split('#');
-  href = !!seg[0] ? `/${seg[0]}` : "./";
-  var frag = seg[1] 
+  // "/manual", "manual/" and "//manual" all mean the same route
+  var path = seg[0].replace(/^\/+|\/+$/g, '');
+  href = path ? `/${path}` : "./";
+  // heading ids are generated lowercase, so the fragment must be too
+  var frag = seg[1].toLowerCase();
   return `<a id="link-${linkNr++}" [routerLink]="['${href}']" fragment="${frag}">${text}</a>`
 }
 
@@ -143,3 +146,30 @@ for (let idx = 0; idx < files.length; ++idx) {
   // console.log(content);
   fs.writeFileSync(`${outputDir}/${fileName}`, content);
 }
+
+// Warn about internal links whose fragment has no matching heading.
+// Links to routes that are not rendered from this file (e.g. /vst) can't be checked.
+function checkLinks() {
+  const headingIds = {};
+  files.forEach((content, idx) => {
+    headingIds[fileNames[idx]] = new Set(
+      [...content.matchAll(/<h[1-6][^>]*\sid="([^"]+)"/g)].map(m => m[1]));
+  });
+  const linkRegex = /\[routerLink\]="\['([^']*)'\]" fragment="([^"]*)">(.*?)<\/a>/g;
+  let brokenCount = 0;
+  files.forEach((content, idx) => {
+    for (const [, href, frag, text] of content.matchAll(linkRegex)) {
+      const page = href === './' ? fileNames[idx] : href.replace(/^\//, '');
+      const ids = headingIds[page];
+      if (!ids || ids.has(frag)) {
+        continue;
+      }
+      console.warn(`broken link in ${fileNames[idx]}.html: ${href}#${frag} ("${text}")`);
+      ++brokenCount;
+    }
+  });
+  if (brokenCount > 0) {
+    console.warn(`${brokenCount} broken link(s)`);
+  }
+}
+checkLinks();

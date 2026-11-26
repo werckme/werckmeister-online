@@ -2,15 +2,15 @@
 <h1 id="manual">Manual</h1>
 
 <h2 id="i-want-to-">I want to ...</h2>
-<p><a id="link-2" [routerLink]="['./']" fragment="its-just-text">... get an impression of what I have to face if I want to learn Werckmeister</a></p>
-<p><a id="link-3" [routerLink]="['./']" fragment="setup-a-piece">... setup a piece</a></p>
-<p><a id="link-4" [routerLink]="['./']" fragment="write-melodies">... write melodies</a></p>
-<p><a id="link-5" [routerLink]="['./']" fragment="write-for-drums">... write for drums</a></p>
-<p><a id="link-6" [routerLink]="['./']" fragment="conduction-rules">... applying articulation while remaining readable</a></p>
-<p><a id="link-7" [routerLink]="['./']" fragment="accomp-my-melodies">... accomp my melodies</a></p>
-<p><a id="link-8" [routerLink]="['./']" fragment="chords">... setup my own chord symbols</a></p>
-<p><a id="link-9" [routerLink]="['./']" fragment="commands">... see an overview of all commands</a></p>
-<p><a id="link-10" [routerLink]="['./']" fragment="lua-extensions">... see an overview of lua extensions</a></p>
+<p><a id="link-1" [routerLink]="['./']" fragment="its-just-text">... get an impression of what I have to face if I want to learn Werckmeister</a></p>
+<p><a id="link-2" [routerLink]="['./']" fragment="setup-a-piece">... setup a piece</a></p>
+<p><a id="link-3" [routerLink]="['./']" fragment="write-melodies">... write melodies</a></p>
+<p><a id="link-4" [routerLink]="['./']" fragment="write-for-drums">... write for drums</a></p>
+<p><a id="link-5" [routerLink]="['./']" fragment="conduction-rules">... applying articulation while remaining readable</a></p>
+<p><a id="link-6" [routerLink]="['./']" fragment="accomp-my-melodies">... accomp my melodies</a></p>
+<p><a id="link-7" [routerLink]="['./']" fragment="chords">... setup my own chord symbols</a></p>
+<p><a id="link-8" [routerLink]="['./']" fragment="commands">... see an overview of all commands</a></p>
+<p><a id="link-9" [routerLink]="['./']" fragment="modifications">... see an overview of lua extensions</a></p>
 <h2 id="its-just-text">It&#39;s just text</h2>
 <p>The Werckmeister language knows only a few statement types. It&#39;s all about tracks, voices, and events. That&#39;s it. 
 <br>The remaining statements are just for configuration purposes.</p>
@@ -41,18 +41,18 @@ If you want to write polyphonic melody lines, you can add more voices to your tr
 <pre><code><![CDATA[c d e f g]]></code></pre><h3 id="degree-events">Degree Events</h3>
 <p>have a relative pitch degree and a duration. In combination with a chord, degree events can be transformed into regular note events.</p>
 <pre><code><![CDATA[I II III IV V VI VII]]></code></pre><blockquote>
-<p>If you want to use degree events, you can do that either by using <a id="link-11" [routerLink]="['./']" fragment="accomp-my-melodies">accompaniment tracks</a> or <a id="link-12" [routerLink]="['./']" fragment="setchord">setting a chord context</a> to the current voice.</p>
+<p>If you want to use degree events, you can do that either by using <a id="link-10" [routerLink]="['./']" fragment="accomp-my-melodies">accompaniment tracks</a> or <a id="link-11" [routerLink]="['./']" fragment="setchord">setting a chord context</a> to the current voice.</p>
 </blockquote>
 <h3 id="chord-events">Chord Events</h3>
-<p>Events which are related to a name. They also store the information which interval is used for a degree. These informations are stored in a <a id="link-13" [routerLink]="['./']" fragment="chords">chord definition file</a>.</p>
+<p>Events which are related to a name. They also store the information which interval is used for a degree. These informations are stored in a <a id="link-12" [routerLink]="['./']" fragment="chords">chord definition file</a>.</p>
 <pre><code><![CDATA[C7 D-7 E-7 F7 Gmaj7 A-7]]></code></pre><h3 id="meta-events">Meta Events</h3>
 <p>Events to set up something or loading a mod script.</p>
-<p><em>Meta events are also called <a id="link-14" [routerLink]="['./']" fragment="commands">Commands</a></em></p>
+<p><em>Meta events are also called <a id="link-13" [routerLink]="['./']" fragment="commands">Commands</a></em></p>
 <p><br>You can recognize meta events by its slashes at the beginning and the end.</p>
 
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css" wm-type="single"  wm-data="L3RlbXBvOiAxMDAvIC0tIG1ldGEgZXZlbnQ6IHNldCB0ZW1wbyB0byAxMDAKYyBkIGUgZiB8Ci90ZW1wbzogNTAvCmcgYSBiIGMnCgo="></werckmeister-snippet>
 <h2 id="parameters">Parameters</h2>
-<p><a id="link-15" [routerLink]="['./']" fragment="metaevents">Meta Events</a> or Config Statements will be configurated with parameters. Parameters can be defined in two ways:</p>
+<p><a id="link-14" [routerLink]="['./']" fragment="meta-events">Meta Events</a> or Config Statements will be configurated with parameters. Parameters can be defined in two ways:</p>
 <h4 id="positional">Positional</h4>
 <p><code>/volume: 50/</code> </p>
 <h4 id="named">Named</h4>
@@ -69,9 +69,51 @@ If you want to write polyphonic melody lines, you can add more voices to your tr
 <pre><code><![CDATA[using "./chords/default.chords";]]></code></pre><p>The path of your file is written between double quotes (<code>&quot;</code>).</p>
 <p>The path can be absolute or relative to the current document.
 <em>(It is recommended to use relative path values)</em></p>
-<h3 id="devices--instruments">Devices &amp; Instruments</h3>
+<p>The file type is determined by its extension:</p>
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Extension</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.sheet</code></td>
+<td>the main document <em>(can not be included)</em></td>
+</tr>
+<tr>
+<td><code>.config</code></td>
+<td>settings like <code>device</code>, <code>instrumentDef</code> or <code>instrumentConf</code></td>
+</tr>
+<tr>
+<td><code>.part</code></td>
+<td>further tracks, to split a piece into several files</td>
+</tr>
+<tr>
+<td><code>.chords</code></td>
+<td><a id="link-15" [routerLink]="['./']" fragment="chords">chord definitions</a></td>
+</tr>
+<tr>
+<td><code>.template</code></td>
+<td><a id="link-16" [routerLink]="['./']" fragment="accomp-my-melodies">accompaniment templates</a></td>
+</tr>
+<tr>
+<td><code>.pitchmap</code></td>
+<td><a id="link-17" [routerLink]="['./']" fragment="pitchmaps">pitchmaps</a></td>
+</tr>
+<tr>
+<td><code>.conductions</code></td>
+<td><a id="link-18" [routerLink]="['./']" fragment="conduction-rules">conduction rules</a></td>
+</tr>
+<tr>
+<td><code>.lua</code></td>
+<td><a id="link-19" [routerLink]="['./']" fragment="mods">mods</a> and voicing strategies</td>
+</tr>
+</tbody></table>
+<p>For example, to keep your instruments in a separate file, put the <code>instrumentDef</code> statements into a <code>.config</code> file:</p>
+<pre><code><![CDATA[using "./myInstruments.config";]]></code></pre><h3 id="devices--instruments">Devices &amp; Instruments</h3>
 <h4 id="adding-a-device">Adding a device</h4>
-<p>To add a MIDI device to your project, use the <a id="link-16" [routerLink]="['./']" fragment="device">device</a> statement. With that statement, you have to choose a name and set a MIDI port for your new device.</p>
+<p>To add a MIDI device to your project, use the <a id="link-20" [routerLink]="['./']" fragment="device">device</a> statement. With that statement, you have to choose a name and set a MIDI port for your new device.</p>
 <p>To see which devices with what port are connected to your device run the player with the <code>--list</code> argument: </p>
 <pre><code><![CDATA[sheetp --list]]></code></pre><p>you will get a output like this:</p>
 <pre><code><![CDATA[0: Midi Through
@@ -86,13 +128,13 @@ If you want to write polyphonic melody lines, you can add more voices to your tr
 device: MyDX7    midi _usePort=5;]]></code></pre><p>Imagine your USB-Midi Port is a bit cheap and laggy. Every signal to your USB-Midi port has a delay of about 20 milliseconds. We can compensate this by adding a 20 milliseconds delay to the <code>MyRoland</code> device, so that this device and your laggy USB-Midi Port should be in sync. We do this by using an optional <code>offset</code> argument.</p>
 <pre><code><![CDATA[device: MyRoland midi _usePort=1 _withOffset=20;
 device: MyDX7    midi _usePort=5;]]></code></pre><h4 id="adding-instruments">Adding instruments</h4>
-<p>To adding instruments we using the <a id="link-17" [routerLink]="['./']" fragment="instrumentdef">instrumentDef</a> statement, which is constructed like this:</p>
+<p>To adding instruments we using the <a id="link-21" [routerLink]="['./']" fragment="instrumentdef">instrumentDef</a> statement, which is constructed like this:</p>
 <p>Let&#39;s add an organ instrument which uses our Roland device from above:</p>
 <p>The Roland SC-8850 offers, for example, a <code>Farf Organ</code>. So if I want to use this instrument on channel 0, I have to send a <code>cc=19 pc=17</code> sequence to the channel on this device.<br>A suitable <code>instrumentDef</code> statement would be look as follows: </p>
 <pre><code><![CDATA[--             name      device              
 instrumentDef: myFarfisa _onDevice=MyRoland  _ch=0   _cc=19   _pc=17;]]></code></pre><h4 id="configuring-instruments">Configuring instruments</h4>
 <p>With an instrument added, there are further options to configure it.
-A <a id="link-18" [routerLink]="['./']" fragment="instrumentconf">config statement</a> has as first argument the instrument name you want to configure, followed by several <em>optional</em> config aruments.</p>
+A <a id="link-22" [routerLink]="['./']" fragment="instrumentconf">config statement</a> has as first argument the instrument name you want to configure, followed by several <em>optional</em> config aruments.</p>
 <p>As an example we set a volume value of 80 to our Farfisa organ, also we set the pan more to the left.</p>
 <p><em>(the final result of these settings is strongly dependent by your actual MIDI device)</em> </p>
 <pre><code><![CDATA[instrumentConf: myFarfisa volume 80 pan 20;]]></code></pre><h3 id="tempo">Tempo</h3>
@@ -100,7 +142,7 @@ A <a id="link-18" [routerLink]="['./']" fragment="instrumentconf">config stateme
 
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css"   wm-data="dGVtcG86IDEyMDsKWwp7CiAgICBjIGQgZSBmIHwgZyBhIGIgYycKfQpd"></werckmeister-snippet>
 <p>Sometimes you want to setup different tempi for for several voices.
-Then you have to add a tempo <a id="link-19" [routerLink]="['./']" fragment="meta-events">Meta Event</a> to your voice.</p>
+Then you have to add a tempo <a id="link-23" [routerLink]="['./']" fragment="meta-events">Meta Event</a> to your voice.</p>
 <p><em>since MIDI doesn&#39;t support simultaneous tempo, we achieve this effect by stretching or shrinking the note durations in relation to the main tempo (Augmentation/Diminution). As an simple example: on double time we pay eights instead of fourths.</em></p>
 <p>Here we play four voices on one track, with four different tempo configurations:</p>
 
@@ -110,7 +152,7 @@ Then you have to add a tempo <a id="link-19" [routerLink]="['./']" fragment="met
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css"   wm-data="dGVtcG86IDEyMDsKWwp7CiAgICAvdGVtcG86IGRvdWJsZS8KICAgIGMgZCBlIGYgfCBnIGEgYiBjJyB8CiAgICAvdGVtcG86IGhhbGYvCiAgICBjIGQgZSBmIHwgZyBhIGIgYycgfAogICAgL3NpZ25hdHVyZTogMyA0LwogICAgL3RlbXBvOiA5Ni8KICAgIGMgZCBlIHwgZiBnIGEgfAogICAgL3NpZ25hdHVyZTogNCA0LwogICAgL3RlbXBvOiBub3JtYWwvCiAgICBjIGQgZSBmIHwgZyBhIGIgYycgfAp9Cl0K"></werckmeister-snippet>
 <h3 id="time-signatures">Time Signatures</h3>
 <p>The time signature 4/4 by default.
-If you want to setup a different time signature than the default, you can achieve this by using the signature <a id="link-20" [routerLink]="['./']" fragment="meta-events">meta event</a>.
+If you want to setup a different time signature than the default, you can achieve this by using the signature <a id="link-24" [routerLink]="['./']" fragment="meta-events">meta event</a>.
 With this you are able to setup different time signatures during a piece.</p>
 
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css"   wm-data="Wwp7CiAgICAvc2lnbmF0dXJlOiAzIDQvCiAgICBjIGUgZSB8IGMgZSBlIHwKICAgIC9zaWduYXR1cmU6IDQgNC8KICAgIGMgZCBlIGYgfCBnIGEgYiBjJwp9Cl0="></werckmeister-snippet>
@@ -137,6 +179,9 @@ With this you are able to setup different time signatures during a piece.</p>
 <p>Lower octaves are marked by a comma (<code>,</code>) after the note, upper octaves by a single quote (<code>&#39;</code>).</p>
 
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css" wm-type="single"  wm-data="YywsICBlLCwgIGcsLCBiLCwgfCBjLCBlLCBnLCBiLCB8IGMgZSBnIGIgfCBjJyBlJyBnJyBiJyB8IGMnJyBlJycgZycnIGInJw=="></werckmeister-snippet>
+<p><code>c</code> is the middle C (MIDI note 60).
+<em>(unlike the Helmholtz notation, where the middle C is written <code>c&#39;</code>)</em></p>
+<p>The range goes from <code>c,,,,,</code> (MIDI note 0) up to <code>g&#39;&#39;&#39;&#39;&#39;</code> (MIDI note 127).</p>
 <h3 id="accidentals">Accidentals</h3>
 <p><code>#</code> raises a pitch by a half step.
 <br> A <code>b</code> lowers it. </p>
@@ -188,21 +233,25 @@ These three notes will now be played in the time of one quarter.</p>
 
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css" wm-type="single" wm-tempo="200" wm-data="YzIgZDIgfF4xIGMjMiBkIyA6fF4yIGUyIGYyIDp8XjMgYyMnMiBkIycyIHwgYycyIGQnMiB8IGMsLDIgZCwsIDp8"></werckmeister-snippet>
 <h5 id="markjump">Mark/Jump</h5>
-<p>For more complex musical navigation you can use the <a id="link-21" [routerLink]="['./']" fragment="mark">mark</a>/<a id="link-22" [routerLink]="['./']" fragment="jump">jump</a> commands.
+<p>For more complex musical navigation you can use the <a id="link-25" [routerLink]="['./']" fragment="mark">mark</a>/<a id="link-26" [routerLink]="['./']" fragment="jump">jump</a> commands.
 In combination with its ignore argument you are able to implement - for example - a coda:</p>
 
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css" wm-type="single" wm-tempo="200" wm-data="L21hcms6IGJlZ2luLwpjIGQgZSBmIHwgCi9qdW1wOiBjb2RhIF9pZ25vcmU9MS8KZyBhIGIgYycgfApkJyBlJyBmJyBnJyB8Ci9tYXJrOiBjb2RhLwpnJyBmJyBlJyBkJyB8Ci9qdW1wOiBiZWdpbi8KYycxIHw="></werckmeister-snippet>
 <h2 id="write-for-drums">Write for drums</h2>
 <h3 id="pitchmaps">Pitchmaps</h3>
-<p>With pitchmaps you are able to define own note symbols. This is useful espacially for drum notes.<br>
-In a pitchmap file you can define note symbols like that:</p>
+<p>With pitchmaps you are able to define own note symbols. This is useful especially for drum notes.<br>
+Create a text file with the extension <code>.pitchmap</code> and define your note symbols like that:</p>
 <pre><code><![CDATA["sn": c'  -- snare
-"bd": c,  -- bass drum]]></code></pre><p><em>(a custom note symbol is also called alias)</em></p>
+"bd": c,  -- bass drum
+"h": f#,  -- high hat]]></code></pre><p><em>(a custom note symbol is also called alias)</em></p>
+<p>Include the pitchmap in your sheet with <a id="link-27" [routerLink]="['./']" fragment="using">using</a>:</p>
+<pre><code><![CDATA[using "./myDrums.pitchmap";]]></code></pre><p>Now you can write the aliases like regular notes:</p>
+<pre><code><![CDATA["bd"4 "sn" "bd" "sn" | h8 h h h h h h h |]]></code></pre><p><em>(the example sheets come with ready to use pitchmaps, see <code>examples/pitchmaps</code>)</em></p>
 <p>Since a delimited string like &quot;bd&quot; is harder to read than a single character, there are the following rules:</p>
 <ul>
 <li>every single lowercase alphabetic character is allowed as note</li>
 <li>a note can also have more than one character but then a delimiter is neccessary</li>
-<li>single character notes can be followed by the octave symbols <code>&#39;</code> or <code>,</code></li>
+<li>single character notes can be followed by the octave symbols <code>&#39;</code> or <code>,</code>, but every variant needs its own entry in the pitchmap (e.g. <code>&quot;h&#39;&quot;: a#,</code>)</li>
 <li>the characters c, d, e, f, g, a, b, r, t are predefined events</li>
 <li>predefined events can <strong>not</strong> be overwritten in a pitchmap</li>
 </ul>
@@ -218,7 +267,7 @@ In a pitchmap file you can define note symbols like that:</p>
 <p>In werckmeister you also have such options, for example: <code>!ffff c </code> to play the note c louder.</p>
 <p>Unfortunately these kind of notation has the potential to destroy the readability of a source file.</p>
 <p>A good example is this 16th note high hat figure:</p>
-<p><em>(<code>h</code> = <code>high hat</code>, see <a id="link-23" [routerLink]="['./']" fragment="pitchmaps">Pitchmaps</a>)</em></p>
+<p><em>(<code>h</code> = <code>high hat</code>, see <a id="link-28" [routerLink]="['./']" fragment="pitchmaps">Pitchmaps</a>)</em></p>
 <pre><code><![CDATA[h16 h h h  h h h h  h h h h  h h h h | ]]></code></pre><p>If you want to add some articulation to that, the result is much more harder to read:</p>
 <pre><code><![CDATA[!pph16 !pph !ffh !pph  !pph !pph !ffh !pph  !pph !pph !ffh !pph  !pph !pph !ffh !pph |]]></code></pre><h3 id="conduction-rules-trying-to-fix-that">Conduction Rules trying to fix that.</h3>
 <p>The conduction rules separate between <strong>what</strong> and <strong>how</strong>. </p>
@@ -237,7 +286,7 @@ instrument(drums) pitch(h) onBeat(1.5 2.5 3.5 4.5) {
 <p>A <strong>declaration</strong> describes what needs to be changed.</p>
 <p>Referring to the rules above the selector <code>instrument(drums) pitch(h)</code> selects every <code>h</code> pitch of the instrument <code>drums</code>.</p>
 <p>The declaration <code>velocity = 51;</code> set the velocity to the value <code>51</code> to the selected notes.</p>
-<p>Find <a id="link-24" [routerLink]="['./']" fragment="conductor-rules">here</a> a complete list of all supported selectors and declarations.</p>
+<p>Find here a complete list of all supported <a id="link-29" [routerLink]="['./']" fragment="conductor-selectors">selectors</a> and <a id="link-30" [routerLink]="['./']" fragment="conductor-declarations">declarations</a>.</p>
 <p>A declaration knows 3 types of value assignment:</p>
 <h3 id="assign">Assign</h3>
 <pre><code><![CDATA[  aDeclaration = newValue; ]]></code></pre><h3 id="add">Add</h3>
@@ -258,7 +307,7 @@ instrument(drums) pitch(h) onBeat(1.5 2.5 3.5 4.5) {
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css"   wm-data="LS0gbWFrZSBzdXJlIHRoYXQgeW91IGhhdmUgYSBjaG9yZCBkZWZpbml0aW9uIGxvYWRlZAp1c2luZyAiL2Nob3Jkcy9kZWZhdWx0LmNob3JkcyI7CgpkZXZpY2U6IE15RGV2aWNlICBtaWRpIDA7Ci0tICAgICAgICAgICAgbmFtZSAgZGV2aWNlICAgICAgIAppbnN0cnVtZW50RGVmOmJhc3MgIE15RGV2aWNlIF9jaD0wICBfcGM9MDsKCi0tIGhlcmUgaXMgdGhlIHRlbXBsYXRlOgpbCnRlbXBsYXRlOiBzaW1wbGVCYXNzOwppbnN0cnVtZW50OiBiYXNzOwp7CiAgICBJLCwyLiBWLCw0IHwKfQpdCgotLSBoZXJlIGFyZSBzb21lIGNob3JkczoKWwp0eXBlOiBhY2NvbXA7CnsKICAgIC90ZW1wbGF0ZTogc2ltcGxlQmFzcy8KICAgIEMgfCBGIHwgRyB8IEMgfAp9Cl0K"></werckmeister-snippet>
 <p>Instead of writing absolute notes, you use relative degrees. For example <code>I4</code> means the first degree as a quarter note. </p>
 <p><em>If a degree does not appear in a chord, the degree will not played.</em></p>
-<p>There are the same rules as for writing absolute <a id="link-25" [routerLink]="['./']" fragment="notes">notes</a>:</p>
+<p>There are the same rules as for writing absolute <a id="link-31" [routerLink]="['./']" fragment="notes">notes</a>:</p>
 <p>such as:</p>
 <ul>
 <li>use <code>#</code> or <code>b</code> for sharp or flat</li>
@@ -271,6 +320,10 @@ instrument(drums) pitch(h) onBeat(1.5 2.5 3.5 4.5) {
 <blockquote>
 <p>the <code>template</code> command should always appear at the begining of a bar, not at the end.</p>
 </blockquote>
+<p><strong>Several chords in one bar</strong></p>
+<p>Chords have no duration value. If you write several chords in one bar, the bar is divided equally among them:</p>
+<pre><code><![CDATA[C E | F | G C |]]></code></pre><p><em>(<code>C</code> and <code>E</code> get a half bar each, three chords would get a third each. How well this sounds depends on your template.)</em></p>
+<p>Durations like <code>C4</code> or <code>C2</code> are not supported.</p>
 <h2 id="chords">Chords</h2>
 <p>Since there are no standardized chord symbol rules you need to define your own chord symbols and their meanings.
 You do that by writing a <code>.chords</code> file. 
@@ -298,7 +351,9 @@ Those degrees are not being rendered, unless your force them to appear using a l
 <h2 id="phrases">Phrases</h2>
 <p>A phrase is a sequence of events, you can use arbitary in your piece. </p>
 <p><strong>Define a phrase</strong></p>
-<pre><code><![CDATA[PHRASE_NAME = PHRASE_EVENTS;]]></code></pre><p><strong>Use a phrase</strong></p>
+<pre><code><![CDATA[PHRASE_NAME = PHRASE_EVENTS;]]></code></pre><p>A phrase contains no bar lines (<code>|</code>), so it can be stretched or compressed to any duration.
+To play a phrase over several bars, use ties <em>(see the example below)</em>.</p>
+<p><strong>Use a phrase</strong></p>
 <p>There are two ways to playback an phrase:</p>
 <p><strong>playback streched</strong></p>
 <p>If the phrase duration is unequal to the target duration, the phrase will be rendered streched to fit into the target.</p>
@@ -434,7 +489,7 @@ end]]></code></pre><p>The perform function has 4 arguments:</p>
     ...
 }
 ]]></code></pre><h3 id="params-argument"><code>params</code> argument</h3>
-<p>Contains the params if any. See <a id="link-26" [routerLink]="['./']" fragment="define-mod-parameters">Define Mod Parameters</a></p>
+<p>Contains the params if any. See <a id="link-32" [routerLink]="['./']" fragment="define-mod-parameters">Define Mod Parameters</a></p>
 <h3 id="timeinfo-argument"><code>timeinfo</code> argument</h3>
 <p>Contains a table with informations about the current musical time.</p>
 <pre><code><![CDATA[{
@@ -459,7 +514,7 @@ end]]></code></pre><p>The perform function has 4 arguments:</p>
 <p><code>setDate(key, stringValue)</code>
 sets a global date to exchange data between mods and &quot;perform functions&quot;.</p>
 <h4 id="getdate">getDate</h4>
-<p><code>getDate(key)</code> returns the value for a key (see <a id="link-27" [routerLink]="['./']" fragment="setdate">setDate</a>)</p>
+<p><code>getDate(key)</code> returns the value for a key (see <a id="link-33" [routerLink]="['./']" fragment="setdate">setDate</a>)</p>
 <h4 id="getcurrentinstrument">getCurrentInstrument</h4>
 <p>returns information about the current instrument</p>
 <pre><code><![CDATA[{
@@ -472,7 +527,7 @@ sets a global date to exchange data between mods and &quot;perform functions&quo
     midiPc = 0..127, -- optional
     children: {} -- further instrument children see instrumentSection (https://www.werckme.org/manual#instrumentsection)
 }]]></code></pre><h3 id="return-value">return value</h3>
-<p>Returns a table containing events. See <a id="link-28" [routerLink]="['./']" fragment="events-argument">events</a></p>
+<p>Returns a table containing events. See <a id="link-34" [routerLink]="['./']" fragment="events-argument">events</a></p>
 <h3 id="include-mod-file">include mod file</h3>
 <p>To use your modification you need to include your lua file.</p>
 <pre><code><![CDATA[using "<<path to lua file>>"; -- path can be relative or absolute]]></code></pre><h3 id="apply-mod">apply mod</h3>
@@ -482,7 +537,7 @@ sets a global date to exchange data between mods and &quot;perform functions&quo
 <li>apply to an instrument</li>
 </ul>
 <h4 id="apply-to-a-voice">apply to a voice</h4>
-<p>Use the mod command with the mod name. The mod name is also the <a id="link-29" [routerLink]="['./']" fragment="create-a-lua-file">file</a> name of the lua script.
+<p>Use the mod command with the mod name. The mod name is also the <a id="link-35" [routerLink]="['./']" fragment="create-a-lua-file">file</a> name of the lua script.
 <strong>syntax</strong></p>
 <pre><code><![CDATA[[
 {
@@ -585,7 +640,7 @@ end]]></code></pre><pre><code><![CDATA[[
 <li><code>id</code> (number): Device identifier</li>
 </ul>
 <h2 id="event-tags">Event Tags</h2>
-<p>You can add additional annotations to an event in werckmeister. These informations can be used in <a id="link-30" [routerLink]="['./']" fragment="conduction-rules">conduction rules</a> or <a id="link-31" [routerLink]="['./']" fragment="mods">modifications</a>.</p>
+<p>You can add additional annotations to an event in werckmeister. These informations can be used in <a id="link-36" [routerLink]="['./']" fragment="conduction-rules">conduction rules</a> or <a id="link-37" [routerLink]="['./']" fragment="mods">modifications</a>.</p>
 <p><strong>syntax</strong></p>
 <pre><code><![CDATA["tag1 tag2 ..."@<<event>>]]></code></pre><p><strong>example</strong></p>
 <p>sheet file:</p>
@@ -614,7 +669,7 @@ end]]></code></pre><pre><code><![CDATA[[
 <td align="left">text</td>
 </tr>
 </tbody></table>
-<p>Begins a tag region where its including events will receive the given tags. See <a id="link-32" [routerLink]="['//manual']" fragment="endtag">endTag</a>.</p>
+<p>Begins a tag region where its including events will receive the given tags. See <a id="link-38" [routerLink]="['./']" fragment="endtag">endTag</a>.</p>
 <p> <a href="https://www.werckme.org/editor?wid=mariounderworld">Example</a>
 <br><br><br></p>
 <h3 id="call"><code>call</code></h3>
@@ -631,7 +686,7 @@ end]]></code></pre><pre><code><![CDATA[[
 <tbody><tr>
 <td align="left">name</td>
 <td align="left">1</td>
-<td align="left">The name of the lua function. This is the only &quot;unique&quot; parameter for this command. All further parameters are specific to its related implementation (see <a id="link-33" [routerLink]="['//manual']" fragment="the-execute-function">The Execute Function</a>).</td>
+<td align="left">The name of the lua function. This is the only &quot;unique&quot; parameter for this command. All further parameters are specific to its related implementation (see <a id="link-39" [routerLink]="['./']" fragment="the-execute-function">The Execute Function</a>).</td>
 <td align="left">text</td>
 </tr>
 </tbody></table>
@@ -817,8 +872,8 @@ For example:
 <td align="left">a file path</td>
 </tr>
 </tbody></table>
-<p>Defines a device which can be used when adding instruments (see <a id="link-34" [routerLink]="['./']" fragment="instrumentDef">instrumentDef</a>)</p>
-<p> see <a id="link-35" [routerLink]="['./']" fragment="instrumentDef">instrumentDef</a>, <a id="link-36" [routerLink]="['./']" fragment="instrument">instrument</a></p>
+<p>Defines a device which can be used when adding instruments (see <a id="link-40" [routerLink]="['./']" fragment="instrumentdef">instrumentDef</a>)</p>
+<p> see <a id="link-41" [routerLink]="['./']" fragment="instrumentdef">instrumentDef</a>, <a id="link-42" [routerLink]="['./']" fragment="instrument">instrument</a></p>
 <h4 id="example">example</h4>
 <p> define an device, an instrument and assign it to a track.</p>
 <pre><code><![CDATA[
@@ -856,7 +911,7 @@ instrument: organ;
 <td align="left">text</td>
 </tr>
 </tbody></table>
-<p>Such as <a id="link-37" [routerLink]="['./']" fragment="mod">mod</a>&nbsp;<code>do</code> adds a modification to the track.</p>
+<p>Such as <a id="link-43" [routerLink]="['./']" fragment="mod">mod</a>&nbsp;<code>do</code> adds a modification to the track.</p>
 <p> The difference is: every <code>mod</code> command adds a further modification to a voice.</p>
 <p> <code>do</code> replaces the previous modification.</p>
 <h4 id="example-1">example</h4>
@@ -880,7 +935,7 @@ instrument: organ;
 <td align="left">text</td>
 </tr>
 </tbody></table>
-<p>Like <a id="link-38" [routerLink]="['./']" fragment="do">do</a>. But with the difference, that the loaded mod will be only executed once for the following event.</p>
+<p>Like <a id="link-44" [routerLink]="['./']" fragment="do">do</a>. But with the difference, that the loaded mod will be only executed once for the following event.</p>
 <h4 id="example-2">example</h4>
 <p> <code>/doOnce: arpeggio/</code>
 <br><br><br></p>
@@ -902,7 +957,7 @@ instrument: organ;
 <td align="left">text</td>
 </tr>
 </tbody></table>
-<p>Ends a tag region where its including events will receive the given tags. See <a id="link-39" [routerLink]="['/manual/']" fragment="begintag">beginTag</a>.</p>
+<p>Ends a tag region where its including events will receive the given tags. See <a id="link-45" [routerLink]="['./']" fragment="begintag">beginTag</a>.</p>
 <p> <a href="https://www.werckme.org/editor?wid=mariounderworld">Example</a>
 <br><br><br></p>
 <h3 id="fade"><code>fade</code></h3>
@@ -1166,7 +1221,7 @@ instrument: myInstrument;
 <p> With <code>remapVelocity</code> you are able to change the velocity values behind <code>ppppp..fffff</code> for a specific instrument.</p>
 <p> In the example below the velocity for <code>p</code> will be set to 100 and the value for <code>f</code> will be set to 10.</p>
 <blockquote>
-<p>this approach is deprecated, use <a id="link-40" [routerLink]="['./']" fragment="conduction-rules">conduction rules</a> instead</p>
+<p>this approach is deprecated, use <a id="link-46" [routerLink]="['./']" fragment="conduction-rules">conduction rules</a> instead</p>
 </blockquote>
 <p> The value range is 0..100. (100=127 Midi velocity)</p>
 <p> <code>instrumentConf: _set=remapVelocity _p=100 _f=10;</code>
@@ -1191,7 +1246,7 @@ instrument: myInstrument;
 <tr>
 <td align="left">onDevice</td>
 <td align="left">2</td>
-<td align="left">The device which to use (The name of the device, see <a id="link-41" [routerLink]="['./']" fragment="device">device</a>).</td>
+<td align="left">The device which to use (The name of the device, see <a id="link-47" [routerLink]="['./']" fragment="device">device</a>).</td>
 <td align="left">text</td>
 </tr>
 <tr>
@@ -1232,7 +1287,7 @@ instrument: myInstrument;
 </tr>
 </tbody></table>
 <p>Adds a new MIDI instrument.</p>
-<p> see <a id="link-42" [routerLink]="['./']" fragment="instrument">instrument</a>, <a id="link-43" [routerLink]="['./']" fragment="device">device</a></p>
+<p> see <a id="link-48" [routerLink]="['./']" fragment="instrument">instrument</a>, <a id="link-49" [routerLink]="['./']" fragment="device">device</a></p>
 <h4 id="example-4">example</h4>
 <p> define an device, an instrument and assign it to a track.</p>
 <pre><code><![CDATA[
@@ -1264,7 +1319,7 @@ instrument: organ;
 </tr>
 </tbody></table>
 <p>Layers arbitrary instruments into one.</p>
-<p> see <a id="link-44" [routerLink]="['./']" fragment="instrumentDef">instrumentDef</a>, <a id="link-45" [routerLink]="['./']" fragment="instrument">instrument</a>, <a id="link-46" [routerLink]="['./']" fragment="device">device</a></p>
+<p> see <a id="link-50" [routerLink]="['./']" fragment="instrumentdef">instrumentDef</a>, <a id="link-51" [routerLink]="['./']" fragment="instrument">instrument</a>, <a id="link-52" [routerLink]="['./']" fragment="device">device</a></p>
 <h4 id="example-5">example</h4>
 <p> create 3 instruments and assign them to the section <code>myNewInstrument</code>.</p>
 
@@ -1300,7 +1355,7 @@ instrument: organ;
 <td align="left">0..100</td>
 </tr>
 </tbody></table>
-<p>Jumps to a previous defined mark See <a id="link-47" [routerLink]="['/manual/']" fragment="mark">mark</a>.</p>
+<p>Jumps to a previous defined mark See <a id="link-53" [routerLink]="['./']" fragment="mark">mark</a>.</p>
 <h4 id="example-6">example</h4>
 
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css"   wm-data="ZGV2aWNlOiBfdXNlUG9ydD0wIF9zZXROYW1lPU15RGV2aWNlICBfaXNUeXBlPW1pZGk7Cmluc3RydW1lbnREZWY6IF9zZXROYW1lPXBpYW5vIF9vbkRldmljZT1NeURldmljZSBfY2g9MCBfcGM9MSBfY2M9ODsKWwppbnN0cnVtZW50OiBwaWFubzsKewogICAgL3NpZ25hdHVyZTogNSA0LwogICAgL21hcms6IEEvICAgICAgIC0tIHZhbGlkICYgdW5pcXVlIHRvIHRoaXMgdm9pY2UKICAgIGM0IGQgZSBmIGcgfAogICAgL2p1bXA6IEEvICAgICAgIC0tIGp1bXBzIHRvIEEgb25jZQogICAgYSBiIGMnMgp9Cl0="></werckmeister-snippet>
@@ -1323,7 +1378,7 @@ instrument: organ;
 <td align="left">word</td>
 </tr>
 </tbody></table>
-<p>adds a mark to the voice. Use it in combination with <a id="link-48" [routerLink]="['/manual/']" fragment="jump">jump</a>.</p>
+<p>adds a mark to the voice. Use it in combination with <a id="link-54" [routerLink]="['./']" fragment="jump">jump</a>.</p>
 <h4 id="examples-6">examples</h4>
 
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css"   wm-data="ZGV2aWNlOiBfdXNlUG9ydD0wIF9zZXROYW1lPU15RGV2aWNlICBfaXNUeXBlPW1pZGk7Cmluc3RydW1lbnREZWY6IF9zZXROYW1lPXBpYW5vIF9vbkRldmljZT1NeURldmljZSBfY2g9MCBfcGM9MSBfY2M9ODsKWwppbnN0cnVtZW50OiBwaWFubzsKewogICAgL3NpZ25hdHVyZTogNSA0LwogICAgL21hcms6IEEvICAgICAgIC0tIHZhbGlkICYgdW5pcXVlIHRvIHRoaXMgdm9pY2UKICAgIGM0IGQgZSBmIGcgfAogICAgL2p1bXA6IEEvICAgICAgIC0tIGp1bXBzIHRvIEEgb25jZQogICAgYSBiIGMnMgp9Cl0="></werckmeister-snippet>
@@ -1347,7 +1402,7 @@ instrument: organ;
 </tr>
 </tbody></table>
 <p>Adds a modification to the track. Every <code>mod</code> statement adds a further modification to the related voice.</p>
-<p> If you want to use ony one modification at the time use <a id="link-49" [routerLink]="['./']" fragment="do">do</a> instead.</p>
+<p> If you want to use ony one modification at the time use <a id="link-55" [routerLink]="['./']" fragment="do">do</a> instead.</p>
 <h4 id="examples-7">examples</h4>
 <p> <code>/mod: arpeggio/</code></p>
 <p> Mods can be external lua scripts, or one of these internal mods:</p>
@@ -1357,7 +1412,7 @@ instrument: organ;
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css" wm-type="single" wm-tempo="140" wm-data="Ci9kb09uY2U6IGJlbmQgX2Zyb209MC8gYzEgfCAvZG9PbmNlOiBiZW5kIF90bz0wLyBjMQo="></werckmeister-snippet>
 <h5 id="arpeggio">Arpeggio</h5>
 <p> Performs an arpeggio over a given chord.</p>
-<p> <strong>Arpeggio is deprecated. Use the lua mod <a id="link-50" [routerLink]="['./']" fragment="myarpeggio">myArpeggio</a> instead.</strong>
+<p> <strong>Arpeggio is deprecated. Use the lua mod <a id="link-56" [routerLink]="['./']" fragment="myarpeggio">myArpeggio</a> instead.</strong>
 <br><br><br></p>
 <h3 id="modonce"><code>modOnce</code></h3>
 <h4 id="parameters-19">parameters</h4>
@@ -1377,7 +1432,7 @@ instrument: organ;
 <td align="left">text</td>
 </tr>
 </tbody></table>
-<p>Like <a id="link-51" [routerLink]="['./']" fragment="mod">mod</a>. But with the difference, that the loaded mod will be only executed once for the following event.</p>
+<p>Like <a id="link-57" [routerLink]="['./']" fragment="mod">mod</a>. But with the difference, that the loaded mod will be only executed once for the following event.</p>
 <h4 id="examples-8">examples</h4>
 <p> <code>/modOnce: arpeggio/</code>
 <br><br><br></p>
@@ -1445,7 +1500,7 @@ instrument: organ;
 <td align="left">text</td>
 </tr>
 </tbody></table>
-<p>Sets a chord context to the current voice to be able to use relative <a id="link-52" [routerLink]="['./']" fragment="degree-events">degrees</a> instead of absolute notes.</p>
+<p>Sets a chord context to the current voice to be able to use relative <a id="link-58" [routerLink]="['./']" fragment="degree-events">degrees</a> instead of absolute notes.</p>
 <p>  The given chord name must be defined in a <code>*.chords</code> file.</p>
 <p>  A special chord name is &quot;null&quot;, this unsets the current chord, wich is usefull when used within a template, to switch bewteen <code>accomp</code> track chord and a given chord:</p>
 <p>  <a href="https://www.werckme.org/editor?wid=release-1-4-5-chordname">https://www.werckme.org/editor?wid=release-1-4-5-chordname</a></p>
@@ -1503,7 +1558,7 @@ instrument: organ;
 <h4 id="example-10">example</h4>
 <p> <code>tempo: 120;</code></p>
 <p> It is also possible to set different tempo values for several tracks:</p>
-<p> <a id="link-53" [routerLink]="['//manual']" fragment="tempo">see here</a>
+<p> <a id="link-59" [routerLink]="['./']" fragment="tempo">see here</a>
 <br><br><br></p>
 <h3 id="voicingstrategy"><code>voicingStrategy</code></h3>
 <h4 id="parameters-25">parameters</h4>
@@ -1600,7 +1655,7 @@ instrument: organ;
 </tr>
 </tbody></table>
 <h4 id="include-extension">include extension</h4>
-<p><code>using &quot;lua/mod/drumRudiments.lua&quot;;</code></p>
+<p><code>using &quot;lua/mods/drumRudiments.lua&quot;;</code></p>
 <p>Implements a collection of different drum rudiments. (<a href="https://en.wikipedia.org/wiki/Drum_rudiment">see Wikipedia</a>)</p>
 <p> You can specify which notes are for <code>L</code> and <code>R</code> and performing duration.</p>
 <p> This will be achieved by using an chord as source material.</p>
@@ -1744,7 +1799,7 @@ instrument: organ;
 </tr>
 </tbody></table>
 <h4 id="include-extension-1">include extension</h4>
-<p><code>using &quot;lua/mod/guitarStroke.lua&quot;;</code></p>
+<p><code>using &quot;lua/mods/guitarStroke.lua&quot;;</code></p>
 <p>Simulates guitar strokes as mini arpeggios.</p>
 <p> <em>Note: the alternate mode works only if this mod is set via instrumentConf.</em></p>
 <pre><code><![CDATA[
@@ -1784,7 +1839,7 @@ instrumentConf: myInstrument mod guitarStroke _mode=alternate; ]]></code></pre><
 </tr>
 </tbody></table>
 <h4 id="include-extension-2">include extension</h4>
-<p><code>using &quot;lua/mod/legato.lua&quot;;</code></p>
+<p><code>using &quot;lua/mods/legato.lua&quot;;</code></p>
 <p>Performs every note legato. It is also possible to tag single notes.</p>
 <p> If a tag is given, only the tagged notes are performed legato.</p>
 
@@ -1815,7 +1870,7 @@ instrumentConf: myInstrument mod guitarStroke _mode=alternate; ]]></code></pre><
 </tr>
 </tbody></table>
 <h4 id="include-extension-3">include extension</h4>
-<p><code>using &quot;lua/mod/myArpeggio.lua&quot;;</code></p>
+<p><code>using &quot;lua/mods/myArpeggio.lua&quot;;</code></p>
 <p>A simple arpeggio implementation.</p>
 <p> <strong>Example</strong></p>
 
@@ -1864,7 +1919,7 @@ instrumentConf: myInstrument mod guitarStroke _mode=alternate; ]]></code></pre><
 </tr>
 </tbody></table>
 <h4 id="include-extension-4">include extension</h4>
-<p><code>using &quot;lua/mod/slide.lua&quot;;</code></p>
+<p><code>using &quot;lua/mods/slide.lua&quot;;</code></p>
 <p>Performs a chromatic slide to the target note.</p>
 <blockquote>
 <p>Works only with absolute notes, not with degree notes !</p>
@@ -1897,7 +1952,7 @@ instrumentConf: myInstrument mod guitarStroke _mode=alternate; ]]></code></pre><
 </tr>
 </tbody></table>
 <h4 id="include-extension-5">include extension</h4>
-<p><code>using &quot;lua/mod/staccato.lua&quot;;</code></p>
+<p><code>using &quot;lua/mods/staccato.lua&quot;;</code></p>
 <p>Performs every note staccato. It is also possible to tag single notes.</p>
 <p> If a tag is given, only the tagged notes are performed staccato.</p>
 
@@ -1928,7 +1983,7 @@ instrumentConf: myInstrument mod guitarStroke _mode=alternate; ]]></code></pre><
 </tr>
 </tbody></table>
 <h4 id="include-extension-6">include extension</h4>
-<p><code>using &quot;lua/mod/swing.lua&quot;;</code></p>
+<p><code>using &quot;lua/mods/swing.lua&quot;;</code></p>
 <p>Performs a swing groove.</p>
 
 <werckmeister-snippet wm-css-url="/assets/werckmeister-snippet.css"   wm-data="dXNpbmcgImx1YS9tb2RzL3N3aW5nLmx1YSI7CnRlbXBvOiAxMjA7CmRldmljZTogTXlEZXZpY2UgIG1pZGkgMDsKaW5zdHJ1bWVudERlZjogIHBpYW5vICBNeURldmljZSAgX2NoPTAgX3BjPTA7ClsKaW5zdHJ1bWVudDogcGlhbm87CnsKICAvbW9kOiBzd2luZy8KICBjOCAgYyAgIGMgICBjICAgYyAgIGMgICBjICAgYwoKfQpd"></werckmeister-snippet>
@@ -2061,7 +2116,7 @@ instrumentConf: myInstrument mod guitarStroke _mode=alternate; ]]></code></pre><
 </tbody></table>
 <p>Selects any event where its position is equal to a given value.</p>
 <blockquote>
-<p>Please mind the <a id="link-54" [routerLink]="['./']" fragment="cue">cue</a> behaviour in combination with repeat and jumps.
+<p>Please mind the <a id="link-60" [routerLink]="['./']" fragment="cue">cue</a> behaviour in combination with repeat and jumps.
 <br><br><br></p>
 </blockquote>
 <h3 id="channel"><code>channel</code></h3>
@@ -2149,7 +2204,7 @@ degree(I III) {...}
 </tr>
 </tbody></table>
 <p>Selects any event whitch duration matches to the given duration</p>
-<p> see also: <a id="link-55" [routerLink]="['./']" fragment="longerThan">longerThan</a>, <a id="link-56" [routerLink]="['./']" fragment="shorterThan">shorterThan</a>.</p>
+<p> see also: <a id="link-61" [routerLink]="['./']" fragment="longerthan">longerThan</a>, <a id="link-62" [routerLink]="['./']" fragment="shorterthan">shorterThan</a>.</p>
 <pre><code><![CDATA[
 duration(1) {...}
 ]]></code></pre><p><br><br><br></p>
@@ -2198,7 +2253,7 @@ expression(p f ff) {...}
 <p>Selects an event where its bar time is equal or greater.</p>
 <pre><code><![CDATA[
 fromBar(1) {...}
-]]></code></pre><p> see also: <a id="link-57" [routerLink]="['./']" fragment="toBar">toBar</a>, <a id="link-58" [routerLink]="['./']" fragment="onBar">onBar</a>, <a id="link-59" [routerLink]="['./']" fragment="nthBar">nthBar</a>.
+]]></code></pre><p> see also: <a id="link-63" [routerLink]="['./']" fragment="tobar">toBar</a>, <a id="link-64" [routerLink]="['./']" fragment="onbar">onBar</a>, <a id="link-65" [routerLink]="['./']" fragment="nthbar">nthBar</a>.
 <br><br><br></p>
 <h3 id="frombeat"><code>fromBeat</code></h3>
 <h4 id="parameters-45">parameters</h4>
@@ -2241,7 +2296,7 @@ fromBeat(1) {...}
 </tr>
 </tbody></table>
 <p>Selects any event where its pitch is higher or equal than the given pitch.</p>
-<p> see also: <a id="link-60" [routerLink]="['./']" fragment="toPitch">toPitch</a>, <a id="link-61" [routerLink]="['./']" fragment="pitch">pitch</a>.</p>
+<p> see also: <a id="link-66" [routerLink]="['./']" fragment="topitch">toPitch</a>, <a id="link-67" [routerLink]="['./']" fragment="pitch">pitch</a>.</p>
 <pre><code><![CDATA[
 fromPitch(c,) {...}
 ]]></code></pre><p><br><br><br></p>
@@ -2264,14 +2319,14 @@ fromPitch(c,) {...}
 </tr>
 </tbody></table>
 <p>Selects any event where its position is equal or after a given position.</p>
-<p> see also: <a id="link-62" [routerLink]="['./']" fragment="toPosition">toPosition</a>.</p>
+<p> see also: <a id="link-68" [routerLink]="['./']" fragment="toposition">toPosition</a>.</p>
 <h4 id="example-select-the-events-postion-8-quarters">example, select the events postion &gt;=8 quarters:</h4>
 <pre><code><![CDATA[fromPosition(8) {...}]]></code></pre><h4 id="using-cue-markers-instead-of-quarter-numbers">using cue markers instead of quarter numbers</h4>
 <pre><code><![CDATA[c d e f | /cue: myMark/ g a b 'c]]></code></pre><pre><code><![CDATA[fromPosition(@myMark) {...}]]></code></pre><blockquote>
 <p>In order to work properly, a cue name must occur only once in a document.</p>
 </blockquote>
 <blockquote>
-<p>Please mind the <a id="link-63" [routerLink]="['./']" fragment="cue">cue</a> behaviour in combination with repeat and jumps.
+<p>Please mind the <a id="link-69" [routerLink]="['./']" fragment="cue">cue</a> behaviour in combination with repeat and jumps.
 <br><br><br></p>
 </blockquote>
 <h3 id="instrumentselector"><code>instrumentSelector</code></h3>
@@ -2317,7 +2372,7 @@ instrument(bass drums) {...}]]></code></pre><p><br><br><br></p>
 </tr>
 </tbody></table>
 <p>Selects any event whitch duration is longer or equal than the given duration</p>
-<p> see also: <a id="link-64" [routerLink]="['./']" fragment="durationSelector">duration</a>, <a id="link-65" [routerLink]="['./']" fragment="shorterThan">shorterThan</a>.</p>
+<p> see also: <a id="link-70" [routerLink]="['./']" fragment="durationselector">duration</a>, <a id="link-71" [routerLink]="['./']" fragment="shorterthan">shorterThan</a>.</p>
 <pre><code><![CDATA[
 longerThan(1) {...}
 ]]></code></pre><p><br><br><br></p>
@@ -2364,7 +2419,7 @@ notOnBeat(1 3) {...}
 <p>Selects the events of every nth bar, counting from the first bar.</p>
 <pre><code><![CDATA[
 nthBar(3 5) {...}
-]]></code></pre><p> see also: <a id="link-66" [routerLink]="['./']" fragment="fromBar">fromBar</a>, <a id="link-67" [routerLink]="['./']" fragment="toBar">toBar</a>, <a id="link-68" [routerLink]="['./']" fragment="onBar">onBar</a>.
+]]></code></pre><p> see also: <a id="link-72" [routerLink]="['./']" fragment="frombar">fromBar</a>, <a id="link-73" [routerLink]="['./']" fragment="tobar">toBar</a>, <a id="link-74" [routerLink]="['./']" fragment="onbar">onBar</a>.
 <br><br><br></p>
 <h3 id="octave"><code>octave</code></h3>
 <h4 id="parameters-52">parameters</h4>
@@ -2409,7 +2464,7 @@ octave(4) {...}
 <p>Selects an event in a given bar number or a list of bar numbers.</p>
 <pre><code><![CDATA[ TODO: should be renamed into inBar.]]></code></pre><pre><code><![CDATA[
 onBar(1 3) {...}
-]]></code></pre><p> see also: <a id="link-69" [routerLink]="['./']" fragment="fromBar">fromBar</a>, <a id="link-70" [routerLink]="['./']" fragment="toBar">toBar</a>, <a id="link-71" [routerLink]="['./']" fragment="nthBar">nthBar</a>.
+]]></code></pre><p> see also: <a id="link-75" [routerLink]="['./']" fragment="frombar">fromBar</a>, <a id="link-76" [routerLink]="['./']" fragment="tobar">toBar</a>, <a id="link-77" [routerLink]="['./']" fragment="nthbar">nthBar</a>.
 <br><br><br></p>
 <h3 id="onbeat"><code>onBeat</code></h3>
 <h4 id="parameters-54">parameters</h4>
@@ -2430,7 +2485,7 @@ onBar(1 3) {...}
 </tr>
 </tbody></table>
 <p>Selects an event which appears on a given beat or a list of beats</p>
-<p> see also: <a id="link-72" [routerLink]="['./']" fragment="fromBeat">fromBeat</a>, <a id="link-73" [routerLink]="['./']" fragment="toBeat">toBeat</a>.</p>
+<p> see also: <a id="link-78" [routerLink]="['./']" fragment="frombeat">fromBeat</a>, <a id="link-79" [routerLink]="['./']" fragment="tobeat">toBeat</a>.</p>
 <h4 id="example-select-the-events-at-beat-1-and-3">example, select the events at beat 1 and 3:</h4>
 <pre><code><![CDATA[
 onBeat(1 3) {...}
@@ -2476,7 +2531,7 @@ phrase(myPhrase1 myPhrase2) {...}
 </tr>
 </tbody></table>
 <p>Selects any event where its pitch is equal to one of the given pitches.</p>
-<p> see also: <a id="link-74" [routerLink]="['./']" fragment="fromPitch">fromPitch</a>, <a id="link-75" [routerLink]="['./']" fragment="toPitch">toPitch</a>.</p>
+<p> see also: <a id="link-80" [routerLink]="['./']" fragment="frompitch">fromPitch</a>, <a id="link-81" [routerLink]="['./']" fragment="topitch">toPitch</a>.</p>
 <pre><code><![CDATA[
 pitch(c) {...}
 
@@ -2501,7 +2556,7 @@ pitch(c, c c') {...}
 </tr>
 </tbody></table>
 <p>Selects any event whitch duration is shorter or equal than the given duration</p>
-<p> see also: <a id="link-76" [routerLink]="['./']" fragment="durationSelector">duration</a>, <a id="link-77" [routerLink]="['./']" fragment="longerThan">longerThan</a>.</p>
+<p> see also: <a id="link-82" [routerLink]="['./']" fragment="durationselector">duration</a>, <a id="link-83" [routerLink]="['./']" fragment="longerthan">longerThan</a>.</p>
 <pre><code><![CDATA[
 shorterThan(1) {...}
 ]]></code></pre><p><br><br><br></p>
@@ -2557,7 +2612,7 @@ template(partI partII) {...}]]></code></pre><p><br><br><br></p>
 <p>Selects an event where its bar time is equal or less.</p>
 <pre><code><![CDATA[
 toBar(4) {...}
-]]></code></pre><p> see also: <a id="link-78" [routerLink]="['./']" fragment="toBar">fromBar</a>, <a id="link-79" [routerLink]="['./']" fragment="onBar">onBar</a>, <a id="link-80" [routerLink]="['./']" fragment="nthBar">nthBar</a>.
+]]></code></pre><p> see also: <a id="link-84" [routerLink]="['./']" fragment="frombar">fromBar</a>, <a id="link-85" [routerLink]="['./']" fragment="onbar">onBar</a>, <a id="link-86" [routerLink]="['./']" fragment="nthbar">nthBar</a>.
 <br><br><br></p>
 <h3 id="tobeat"><code>toBeat</code></h3>
 <h4 id="parameters-60">parameters</h4>
@@ -2578,7 +2633,7 @@ toBar(4) {...}
 </tr>
 </tbody></table>
 <p>Selects an event where its beat time is equal or less.</p>
-<p> see also: <a id="link-81" [routerLink]="['./']" fragment="fromBeat">fromBeat</a>, <a id="link-82" [routerLink]="['./']" fragment="onBeat">onBeat</a>.</p>
+<p> see also: <a id="link-87" [routerLink]="['./']" fragment="frombeat">fromBeat</a>, <a id="link-88" [routerLink]="['./']" fragment="onbeat">onBeat</a>.</p>
 <pre><code><![CDATA[
 toBeat(4) {...}
 ]]></code></pre><p><br><br><br></p>
@@ -2601,7 +2656,7 @@ toBeat(4) {...}
 </tr>
 </tbody></table>
 <p>Selects any event where its pitch is lower or equal than the given pitch.</p>
-<p> see also: <a id="link-83" [routerLink]="['./']" fragment="fromPitch">fromPitch</a>, <a id="link-84" [routerLink]="['./']" fragment="pitch">pitch</a>.</p>
+<p> see also: <a id="link-89" [routerLink]="['./']" fragment="frompitch">fromPitch</a>, <a id="link-90" [routerLink]="['./']" fragment="pitch">pitch</a>.</p>
 <pre><code><![CDATA[
 toPitch(c,) {...}
 ]]></code></pre><p><br><br><br></p>
@@ -2624,14 +2679,14 @@ toPitch(c,) {...}
 </tr>
 </tbody></table>
 <p>Selects any event where its position is before a given position.</p>
-<p> see also: <a id="link-85" [routerLink]="['./']" fragment="fromPosition">fromPosition</a>.</p>
+<p> see also: <a id="link-91" [routerLink]="['./']" fragment="fromposition">fromPosition</a>.</p>
 <h4 id="example-select-the-events-position--8-quarters">example, select the events position &lt; 8 quarters:</h4>
 <pre><code><![CDATA[toPosition(8) {...}]]></code></pre><h4 id="using-cue-markers-instead-of-quarter-numbers-1">using cue markers instead of quarter numbers</h4>
 <pre><code><![CDATA[c d e f | /cue: myMark/ g a b 'c]]></code></pre><pre><code><![CDATA[toPosition(@myMark) {...}]]></code></pre><blockquote>
 <p>In order to work properly, a cue name must occur only once in a document.</p>
 </blockquote>
 <blockquote>
-<p>Please mind the <a id="link-86" [routerLink]="['./']" fragment="cue">cue</a> behaviour in combination with repeat and jumps.
+<p>Please mind the <a id="link-92" [routerLink]="['./']" fragment="cue">cue</a> behaviour in combination with repeat and jumps.
 <br><br><br></p>
 </blockquote>
 <h3 id="voiceselector"><code>voiceSelector</code></h3>
@@ -2725,7 +2780,7 @@ voice(1 2) {...}]]></code></pre><p><br><br><br></p>
 </thead>
 <tbody><tr>
 <td align="left">cc type and value</td>
-<td align="left">a contoller name followed by the target number enlcosed by parentheses. See <a href="https://werckme.github.io/manual#cc">https://werckme.github.io/manual#cc</a>. Alternatively you can write cc0..127.</td>
+<td align="left">a contoller name followed by the target number enlcosed by parentheses. See <a id="link-93" [routerLink]="['./']" fragment="cc">cc</a>. Alternatively you can write cc0..127.</td>
 <td align="left">string</td>
 </tr>
 </tbody></table>
@@ -2792,7 +2847,7 @@ onBeat(3) {
 </tr>
 <tr>
 <td align="left">type</td>
-<td align="left">could be either a controller (See <a href="https://werckme.github.io/manual#cc-declr">https://werckme.github.io/manual#cc-declr</a>) or type(bend)</td>
+<td align="left">could be either a controller (see <a id="link-94" [routerLink]="['./']" fragment="cc-decl">cc</a>) or type(bend)</td>
 <td align="left">string</td>
 </tr>
 <tr>
@@ -2812,7 +2867,7 @@ onBeat(3) {
 </tr>
 <tr>
 <td align="left">curve</td>
-<td align="left">Optional. the curve type see <a href="https://www.werckme.org/manual#fade">https://www.werckme.org/manual#fade</a></td>
+<td align="left">Optional. the curve type see <a id="link-95" [routerLink]="['./']" fragment="fade">fade</a></td>
 <td align="left">0..N</td>
 </tr>
 <tr>
