@@ -13,12 +13,38 @@ p {
     margin: 15px 0;
 }
 
+.open-action {
+    margin-bottom: 15px;
+}
+
+// card hover: color the icons by type (code: green, video: youtube red)
+$code-hover-color: #52c41a;
+$video-hover-color: #ff0000;
+
+.play-cta i, .open-action i {
+    transition: color 0.2s;
+}
+
+:host(:hover) {
+    .play-cta.code i, .open-action .code i {
+        color: $code-hover-color;
+    }
+    .play-cta.video i, .open-action .video i {
+        color: $video-hover-color;
+    }
+}
+
 .play-cta-container {
     position: relative;
 }
 
+// the youtube glyph is less tall than the code glyph (~637 vs ~800 of 896 units),
+// so it is scaled up to the same visual height (the icon is square, width grows along)
+$youtube-icon-scale: 1.25;
+
 .play-cta {
     $size: 80px;
+    $center-y: 50px + math.div($size, 2);
     position: absolute;
     z-index: 1;
     left: 50%;
@@ -28,6 +54,19 @@ p {
         color: white;
         font-size: $size;
     }
+    &.video {
+        $video-size: $size * $youtube-icon-scale;
+        top: $center-y - math.div($video-size, 2);
+        margin-left: math.div(-$video-size, 2);
+        i {
+            font-size: $video-size;
+        }
+    }
+}
+
+.open-action .video i {
+    font-size: 1em * $youtube-icon-scale;
+    vertical-align: -0.2em;
 }
 
 ul.tags, ul.links {
