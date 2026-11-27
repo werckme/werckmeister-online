@@ -11,7 +11,8 @@ nz-select {
 
 textarea {
     font-family: 'Gloria Hallelujah';
-    color: black;
+    color: var(--wm-color-code-foreground);
+    background-color: var(--wm-color-code-background);
     padding: 15px;
     border-radius: 5px;
     width: 100%;

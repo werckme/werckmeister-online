@@ -18,13 +18,13 @@ nz-header {
     position: fixed;
     width: 100%;
     z-index: 5;
-    background: #fff;
+    background: var(--wm-color-surface);
     padding: 0;
     white-space: nowrap;
 }
 
 .ant-layout {
-    background: white;
+    background: var(--wm-color-surface);
 }
 
 
@@ -38,7 +38,7 @@ nz-content {
     padding: $padding;
     overflow: initial;
     width: 100%;
-    background: $background;
+    background: var(--wm-color-background);
     &.werckmeister, &.werckmeister nz-content {
         padding: 13px 0 0 0;
     }
@@ -49,7 +49,7 @@ nz-breadcrumb {
 }
 
 .inner-content { 
-    background: $background;
+    background: var(--wm-color-background);
     min-height: 380px;
 }
 

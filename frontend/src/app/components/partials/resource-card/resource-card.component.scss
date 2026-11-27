@@ -87,7 +87,7 @@ ul.tags {
 
 .title {
     a {
-        color: $text-color;
+        color: var(--wm-color-text);
     }
     .song-title {
         display: block;

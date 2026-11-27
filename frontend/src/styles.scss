@@ -1,4 +1,3 @@
-@use "sass:color";
 @use "./editor-style";
 @use "./roboto-condensed";
 @use "./roboto";
@@ -27,6 +26,10 @@
   padding: 0 20px !important;
 }
 
+.ant-card-head {
+  border-bottom: none;
+}
+
 a[href^="https://www.youtube.com"], a[href^="https://youtu.be"] {
   &::after {
     content: ' ';
@@ -47,12 +50,14 @@ ul {
 }
 
 html {
-    background: $background;
+    background: var(--wm-color-background);
+    // native scrollbars (inherited by all scroll containers): thumb, track
+    scrollbar-color: var(--wm-color-text) var(--wm-color-background);
 }
 
 body {
-    background: $background;
-    color: $text-color;
+    background: var(--wm-color-background);
+    color: var(--wm-color-text);
     font-size: 1.5rem;
     font-family: 'Roboto';
     font-weight: 300;
@@ -86,7 +91,7 @@ $blue: rgb(0, 0, 255);
 
 nav, .navbar {
     margin-bottom: 3.5em;
-    background: color.adjust($background, $lightness: 5%);
+    background: var(--wm-color-surface);
     width: 100%;
     position: fixed;
     @include mat-card-2;
@@ -129,8 +134,8 @@ tutorialsnippet {
 }
 
 code {
-  background: black;
-  color: white;
+  background: var(--wm-color-code-background);
+  color: var(--wm-color-code-foreground);
   padding: 5px 5px;
   font-size: 0.9em;
 }
@@ -141,8 +146,8 @@ pre {
     overflow: auto;
     font-size: 85%;
     line-height: 1.45;
-    color: black;
-    background-color: #e4e4e4;
+    color: var(--wm-color-code-foreground);
+    background-color: var(--wm-color-code-background);
     border-radius: 3px;
     code {
         display: inline;
@@ -190,23 +195,23 @@ th {
 .table {
     width: 100%;
     margin-bottom: 1rem;
-    color: #212529;
+    color: var(--wm-color-text);
   }
   
   .table th,
   .table td {
     padding: 0.75rem;
     vertical-align: top;
-    border-top: 1px solid #dee2e6;
+    border-top: 1px solid var(--wm-color-table-border);
   }
   
   .table thead th {
     vertical-align: bottom;
-    border-bottom: 2px solid #dee2e6;
+    border-bottom: 2px solid var(--wm-color-table-border);
   }
   
   .table tbody + tbody {
-    border-top: 2px solid #dee2e6;
+    border-top: 2px solid var(--wm-color-table-border);
   }
   
   .table-sm th,
@@ -215,12 +220,12 @@ th {
   }
   
   .table-bordered {
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--wm-color-table-border);
   }
   
   .table-bordered th,
   .table-bordered td {
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--wm-color-table-border);
   }
   
   .table-bordered thead th,
@@ -444,7 +449,7 @@ th {
   .table .thead-light th {
     color: #495057;
     background-color: #e9ecef;
-    border-color: #dee2e6;
+    border-color: var(--wm-color-table-border);
   }
   
   .table-dark {
