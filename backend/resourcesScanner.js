@@ -20,6 +20,11 @@ function loadWorkspaceFiles(presetFolder) {
 }
 
 async function loadTemplate(id) {
+    // only plain file names that exist in templateDir, no paths (e.g. "..%2F.env")
+    const isKnownTemplate = fs.readdirSync(templateDir).includes(id);
+    if (!isKnownTemplate) {
+        throw new Error(`unknown template: ${id}`);
+    }
     const target = path.join(templateDir, id);
     const data = fs.readFileSync(target);
     return data.toString();
