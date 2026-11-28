@@ -40,7 +40,7 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { IconDefinition } from '@ant-design/icons-angular';
-import { PlayCircleOutline, WindowsOutline, AppleOutline } from '@ant-design/icons-angular/icons';
+import { PlayCircleOutline, WindowsOutline, AppleOutline, CodeOutline, YoutubeOutline, SearchOutline } from '@ant-design/icons-angular/icons';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NZ_I18N, en_US } from 'ng-zorro-antd/i18n';
 import { FormsModule } from '@angular/forms';
@@ -57,15 +57,20 @@ import { ResourcePreviewComponent } from './components/partials/resource-preview
 import { WerckmeisterVstComponent } from './components/pages/werckmeister-vst';
 import { WerckmeisterVstMainComponent } from './components/pages/werckmeister-vst-main/werckmeister-vst-main.component';
 import { GetVstComponent } from './components/pages/werckmeister-vst-main/get-vst/get-vst.component';
+import { SiteSearchComponent } from './components/partials/site-search/site-search.component';
 
 const icons: IconDefinition[] = [ PlayCircleOutline, 
 	WindowsOutline, 
-	AppleOutline
+	AppleOutline,
+	CodeOutline,
+	YoutubeOutline,
+	SearchOutline
 ];
 registerLocaleData(en);
 @NgModule({ declarations: [
         AppComponent,
         HeaderComponent,
+        SiteSearchComponent,
         WerckmeisterComponent,
         ManualComponent,
         GettingStartedComponent,

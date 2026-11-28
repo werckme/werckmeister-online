@@ -1,14 +1,14 @@
 <nz-card [nzTitle]="title" class="resource-card">
   @if (resource.wid) {
     <div class="play-cta-container">
-      <a class="play-cta" title="open in editor" [routerLink]="['/editor']" [queryParams]="{ wid:resource.wid }"><i
-      nz-icon nzType="play-circle" nzTheme="outline"></i></a>
+      <a class="play-cta code" title="open in editor" [routerLink]="['/editor']" [queryParams]="{ wid:resource.wid }"><i
+      nz-icon nzType="code" nzTheme="outline"></i></a>
     </div>
   }
   @if (resource.eid) {
     <div class="play-cta-container">
-      <a class="play-cta" title="open in editor" target="_blank" [href]="url"><i
-      nz-icon nzType="play-circle" nzTheme="outline"></i></a>
+      <a class="play-cta video" title="watch video" target="_blank" [href]="url"><i
+      nz-icon nzType="youtube" nzTheme="outline"></i></a>
     </div>
   }
   @if (!hasThumbnail && resource.wid) {
@@ -29,6 +29,18 @@
     <span [innerHtml]="resource.metaData.description">
     </span>
   </p>
+  <div class="open-action">
+    @if (resource.wid) {
+      <a nz-button class="code" [routerLink]="['/editor']" [queryParams]="{ wid:resource.wid }">
+        <i nz-icon nzType="code" nzTheme="outline"></i>Open in editor
+      </a>
+    }
+    @if (resource.eid) {
+      <a nz-button class="video" target="_blank" [href]="url">
+        <i nz-icon nzType="youtube" nzTheme="outline"></i>Watch video &#8599;
+      </a>
+    }
+  </div>
   <ul class="links">
     @for (link of resource.metaData.links; track link) {
       <li>

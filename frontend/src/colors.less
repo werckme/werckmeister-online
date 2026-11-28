@@ -1,0 +1,28 @@
+// Site color palette: the single place to change the site's base colors.
+//
+// - The ng-zorro theme (theme.less) is configured from the @wm-color-* variables.
+// - The same values are exposed as CSS custom properties (--wm-color-*), which
+//   the SCSS styles use: `background: var(--wm-color-background);`
+//
+// Keep these plain color values (no var(...)): ng-zorro derives further
+// colors from them with less color functions (mix, fade, ...).
+
+@wm-color-background: #212830;          // page background
+@wm-color-surface: #000000;             // header, cards, menus, lists, inputs, popovers
+@wm-color-text: #a09c97;                // body text
+@wm-color-heading: rgba(255, 255, 255, 0.85); // headings, emphasized text
+@wm-color-code-foreground: #ffffff;     // code and pre: text
+@wm-color-code-background: #000000;     // code and pre: background
+@wm-color-link: #9ac9f5;                // links (hover/active shades are derived)
+@wm-color-table-border: #dee2e6;        // table borders
+
+:root {
+    --wm-color-background: @wm-color-background;
+    --wm-color-surface: @wm-color-surface;
+    --wm-color-text: @wm-color-text;
+    --wm-color-heading: @wm-color-heading;
+    --wm-color-code-foreground: @wm-color-code-foreground;
+    --wm-color-code-background: @wm-color-code-background;
+    --wm-color-link: @wm-color-link;
+    --wm-color-table-border: @wm-color-table-border;
+}

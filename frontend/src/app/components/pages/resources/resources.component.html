@@ -1,8 +1,8 @@
 
 <div class="search-bar">
-  <nz-select nzMode="tags" [nzAllowClear]="true" nzPlaceHolder="Filter" [(ngModel)]="filters" nzSize="large" (ngModelChange)="filter($event)">
+  <nz-select nzMode="tags" [nzAllowClear]="true" nzPlaceHolder="Search title, composer or #tag" [nzFilterOption]="filterTagOption" [(ngModel)]="filters" nzSize="large" (ngModelChange)="filter($event)">
     @for (tag of allTags; track tag) {
-      <nz-option [nzLabel]="'#'+tag" [nzValue]="tag"></nz-option>
+      <nz-option [nzLabel]="'#'+tag" [nzValue]="'#'+tag"></nz-option>
     }
   </nz-select>
 </div>

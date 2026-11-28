@@ -1,0 +1,9 @@
+<button class="search-toggle" title="Search" aria-label="Search" (click)="toggle()">
+  <i nz-icon nzType="search" nzTheme="outline"></i>
+</button>
+<div class="search-panel" [class.open]="isOpen" (click)="onResultClick($event)">
+  @if (loadFailed) {
+    <p class="load-failed">The search is not available.</p>
+  }
+  <div #searchContainer></div>
+</div>

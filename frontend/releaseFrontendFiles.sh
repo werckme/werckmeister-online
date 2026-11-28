@@ -7,6 +7,7 @@ then
     exit 1
 fi
 npm install
+node buildSearchIndex.mjs
 ng build --configuration production
 cd $target
 rm * -rf

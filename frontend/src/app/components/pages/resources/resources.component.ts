@@ -8,6 +8,10 @@ import { songCardHtmlName } from '../../partials/resource-card/resource-card.com
 type Orders = "asc" | "desc" | undefined;
 type SongOrderBy = {iteratees: ((song: IResourcesInfo) => string | number | boolean)[], orders:Orders[]};
 
+// filter entries starting with this prefix filter by tag, all others search title and composer
+const TagPrefix = '#';
+const isTagFilter = (filter: string) => filter.startsWith(TagPrefix);
+
 @Component({
     selector: 'app-resources',
     templateUrl: './resources.component.html',
@@ -49,15 +53,43 @@ export class ResourcesComponent implements OnInit, OnDestroy {
     this.applyFilter(this.filters);
   }
 
+  private get tagFilters(): string[] {
+    return this.filters
+      .filter(isTagFilter)
+      .map(x => x.substring(TagPrefix.length));
+  }
+
+  private get searchTerms(): string[] {
+    return this.filters
+      .filter(x => !isTagFilter(x))
+      .map(x => x.trim().toLowerCase())
+      .filter(x => x.length > 0);
+  }
+
+  private matchesSearchTerm(song: IResourcesInfo, term: string): boolean {
+    const text = [song.metaData.title, ...(song.metaData.by || [])].join(' ').toLowerCase();
+    return text.includes(term);
+  }
+
+  // the tag list opens on click, while typing it only shows up after a leading '#'
+  public filterTagOption = (input: string, option: { nzLabel: string | number | null }): boolean => {
+    if (!input) {
+      return true;
+    }
+    if (!isTagFilter(input)) {
+      return false;
+    }
+    return String(option.nzLabel).toLowerCase().includes(input.toLowerCase());
+  };
+
   private onRouteChanged(params: Params) {
-    let filters: string | string[] = params['tag'];
-    if (!filters) {
+    const toArray = (x: string | string[] | undefined) => !x ? [] : Array.isArray(x) ? x : [x];
+    const tags = toArray(params['tag']);
+    const searchTerms = toArray(params['q']);
+    if (tags.length === 0 && searchTerms.length === 0) {
       return;
     }
-    if (!Array.isArray(filters)) {
-      filters = [filters];
-    }
-    this.filters = filters;
+    this.filters = [...tags.map(x => TagPrefix + x), ...searchTerms];
     const isSongsLoaded = _.some(this.songs);
     if (!isSongsLoaded) {
       return;
@@ -76,14 +108,18 @@ export class ResourcesComponent implements OnInit, OnDestroy {
 
 
   public addTagFilter(name: string) {
-    this.filters = _(this.filters).concat([name]).uniq().value();
+    this.filters = _(this.filters).concat([TagPrefix + name]).uniq().value();
     this.filter(this.filters);
   }
 
   async updateUrl(filters: string[]): Promise<void> {
     const url = new URL(window.location.pathname, window.location.origin);
     for (const filter of filters) {
-      url.searchParams.append("tag", filter);
+      if (isTagFilter(filter)) {
+        url.searchParams.append("tag", filter.substring(TagPrefix.length));
+      } else {
+        url.searchParams.append("q", filter);
+      }
     }
     history.replaceState({}, null, url.toString());
   }
@@ -98,7 +134,7 @@ export class ResourcesComponent implements OnInit, OnDestroy {
     const parent = this.ref.nativeElement;
     parent.querySelectorAll(`.song-card .tag.filtered`)
       .forEach(tag => tag.classList.remove(filteredClassName));    
-    for(const filter of this.filters) {
+    for(const filter of this.tagFilters) {
       parent.querySelectorAll(`.song-card .tag.${songCardHtmlName(filter)}`)
         .forEach(x => x.classList.add(filteredClassName));
     }
@@ -108,13 +144,16 @@ export class ResourcesComponent implements OnInit, OnDestroy {
 
   private applyFilter(filters: string[]) {
     this.updateSongCardTagDisplay();
-    if (filters.length === 0) {
+    const tags = this.tagFilters;
+    const searchTerms = this.searchTerms;
+    if (tags.length === 0 && searchTerms.length === 0) {
       this.filteredSongs = this.songs;
       return;
     }
     const songOrderBy = this.getSongOrderBy();
     this.filteredSongs = _(this.songs)
-      .filter(song => _(song.metaData.tags).intersection(filters).some())
+      .filter(song => tags.length === 0 || _(song.metaData.tags).intersection(tags).some())
+      .filter(song => searchTerms.every(term => this.matchesSearchTerm(song, term)))
       .orderBy(songOrderBy.iteratees, songOrderBy.orders)
       .value()
       ;

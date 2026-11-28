@@ -1,0 +1,57 @@
+:host {
+    position: absolute;
+    top: 0;
+    right: 16px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+}
+
+.search-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--wm-color-text);
+    font-size: 22px;
+    padding: 8px;
+    line-height: 1;
+    &:hover {
+        color: var(--wm-color-link);
+    }
+}
+
+.search-panel {
+    display: none;
+    position: fixed;
+    top: 64px;
+    right: 0;
+    width: min(600px, 100vw);
+    max-height: calc(100vh - 64px);
+    overflow: auto;
+    padding: 16px;
+    white-space: normal;
+    line-height: normal;
+    background: var(--wm-color-surface);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    // pagefind ui colors, taken from the site palette (src/colors.less)
+    --pagefind-ui-primary: var(--wm-color-link);
+    --pagefind-ui-text: var(--wm-color-text);
+    --pagefind-ui-background: var(--wm-color-surface);
+    --pagefind-ui-border: var(--wm-color-table-border);
+    --pagefind-ui-tag: var(--wm-color-background);
+    --pagefind-ui-scale: 0.8;
+    &.open {
+        display: block;
+    }
+}
+
+.load-failed {
+    margin: 0;
+}
+
+// on small screens the mobile menu button sits on the right
+@media (max-width: 767px) {
+    :host {
+        right: 70px;
+    }
+}
