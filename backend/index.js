@@ -171,6 +171,18 @@ app.get('/clone/:wid', async (req, res, next) => {
     }
 });
 
+// health check (docker-compose.yml): api is up and the database answers
+// (must be registered before '/:wid')
+app.get('/health', async (req, res) => {
+    try {
+        await workspaces.findOne({}, { projection: { _id: 1 } });
+        res.json({ status: 'ok' });
+    } catch (ex) {
+        console.error(ex);
+        res.status(503).json({ status: 'database unavailable' });
+    }
+});
+
 app.get('/:wid', async (req, res, next) => {
     try {
         const { wid } = req.params;
