@@ -1,0 +1,39 @@
+# werckmeister-online: frontend (nginx), backend (express), MongoDB.
+#
+# Only the frontend is reachable from outside. It serves the site and
+# proxies /api/ to the backend. Backend and database stay internal.
+#
+# Coolify: use the "Docker Compose" build pack and assign the domain to
+# the frontend service (port 80).
+# Local: docker compose up --build, then http://localhost:8080
+# (the port comes from docker-compose.override.yml, which Coolify doesn't use)
+
+services:
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/werckmeister-online
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo-data:

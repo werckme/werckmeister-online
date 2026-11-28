@@ -1,0 +1,6 @@
+# Local testing only (loaded automatically by `docker compose`).
+# Coolify routes the domain to the frontend itself and doesn't need this.
+services:
+  frontend:
+    ports:
+      - "127.0.0.1:8080:80"
