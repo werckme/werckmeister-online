@@ -10,7 +10,7 @@
 
     <div class="configurator">
       <span class="label">Preset</span>
-      <div class="genre" nz-row [nzGutter]="[15, 15]">
+      <div class="genre" nz-row [nzGutter]="[15, 15]" nzAlign="middle">
         <nz-select [disabled]="isPlaying" nz-col [nzSpan]="21" nzShowSearch nzPlaceHolder="find genre" [nzShowArrow]="false"
           [(ngModel)]="selectedGenre" (ngModelChange)="switchGenre($event)">
           @for (style of styles | keyvalue; track style) {
@@ -18,8 +18,8 @@
             </nz-option>
           }
         </nz-select>
-        <nz-input-group class="tempo-control" nz-col [nzSpan]="2" nzSize="small" [nzPrefix]="metronomeIcon">
-          <input [disabled]="isPlaying" nz-input type="number" nzSize="small" [(ngModel)]="tempo" (ngModelChange)="updateConfigUrl()" />
+        <nz-input-group class="tempo-control" nz-col [nzSpan]="2" [nzPrefix]="metronomeIcon">
+          <input [disabled]="isPlaying" nz-input type="number" [(ngModel)]="tempo" (ngModelChange)="updateConfigUrl()" />
         </nz-input-group>
       </div>
 
