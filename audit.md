@@ -7,7 +7,7 @@ Nur Code-Review und lokale Tests, keine Anfragen gegen den Produktivserver.
 | - | ------- | ------- | ----- |
 | 1 | behoben (kritisch) | Backend | Path Traversal in `/styleTemplate/:id`, beliebige Dateien lesbar (inkl. `.env`) |
 | 2 | akzeptiert | Backend | Workspaces ohne Besitzer: jeder kann fremde Workspaces überschreiben |
-| 3 | mittel | Component | XSS über Compiler-Fehlermeldungen im Snippet (`innerHTML`) |
+| 3 | behoben (mittel) | Component | XSS über Compiler-Fehlermeldungen im Snippet (`innerHTML`) |
 | 4 | mittel | Backend | Kein Rate Limit, unbegrenztes Anlegen von Workspaces |
 | 5 | niedrig | Backend | Vom Client gelieferte `metaData` werden ungeprüft gespeichert |
 | 6 | niedrig | Backend | CORS komplett offen, `ALLOWED_ORIGIN` wird nicht genutzt |
@@ -49,7 +49,10 @@ Folge: Vandalismus an geteilten Stücken, und eingeschleuster Inhalt wird andere
 **Fix (Vorschlag):** beim ersten Speichern ein geheimes Edit-Token erzeugen und an den Client zurückgeben (z. B. im `localStorage`).
 Speichern auf eine bestehende `wid` nur mit passendem Token, sonst als neuen Workspace (Fork) mit neuer `wid` anlegen.
 
-## 3. XSS über Compiler-Fehlermeldungen (mittel)
+## 3. XSS über Compiler-Fehlermeldungen (mittel, behoben)
+
+> Behoben in `werckmeister-component` (`Snippet.ts`, `setMessage`): Text wird per `textContent` gesetzt.
+> Wirksam erst mit neuem Release von `@werckmeister/components`.
 
 `werckmeister-component/src/components/snippet/Snippet.ts:349`:
 ```ts
