@@ -16,6 +16,7 @@ done
 render()
 {
     node renderMarkdown.js ~/workspace/werckmeister/manual.md src/app/components/pages
+    node buildSearchIndex.mjs
 }
 
 while [ $watchmode -eq 1 ]
