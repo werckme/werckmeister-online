@@ -6,8 +6,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN node buildSearchIndex.mjs \
-    && npx ng build --configuration production,docker
+RUN npx ng build --configuration production,docker
 
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf

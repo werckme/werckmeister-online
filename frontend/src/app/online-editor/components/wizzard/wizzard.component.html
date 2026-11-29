@@ -1,12 +1,16 @@
-<nz-spin nzTip="Loading..." [nzSpinning]="isLoading" [nzDelay]="1000">
-  <div class="werckmeister-wizzard">
+<div class="werckmeister-wizzard">
+  <wm-app-header mode="wizzard" [isPlaying]="isPlaying" (play)="play()" (stop)="stop()"></wm-app-header>
+  @if (playerPrepareProgressPercent !== null) {
+    <nz-progress nzStatus="normal" [nzShowInfo]="false"
+    [nzPercent]="playerPrepareProgressPercent"></nz-progress>
+  }
+  <nz-spin nzTip="Loading..." [nzSpinning]="isLoading" [nzDelay]="1000">
+  <div class="wizzard-main">
 
-    <h2>Project Wizzard</h2>
-
-    @if (playerPrepareProgressPercent !== null) {
-      <nz-progress nzStatus="normal" [nzShowInfo]="false"
-      [nzPercent]="playerPrepareProgressPercent"></nz-progress>
-    }
+    <div class="intro">
+      <h2>Project Wizzard</h2>
+      <p>Pick a style, the instruments and the chords. Then create a project and continue in the editor.</p>
+    </div>
 
     <div class="configurator">
       <span class="label">Preset</span>
@@ -96,20 +100,15 @@
         Cmaj7  | F#-7b5 | B7    | E- </textarea>
       </div>
       <div class="actions">
-        <div class="playback-ctrl">
-          @if (!isPlaying) {
-            <button nz-button nzType="primary" nzShape="round" (click)="play()"><i nz-icon nzType="play-circle" nzTheme="fill"></i>Play</button>
-          }
-          @if (isPlaying) {
-            <button nz-button nzType="primary" nzShape="round" (click)="stop()"><i nz-icon nzType="play-circle" nzTheme="fill"></i>Stop</button>
-          }
-        </div>
         <div>
-          <a nz-button nzType="link" nzSize="large" [routerLink]="['/editor']">Skip</a>
+          <a nz-button nzType="link" nzSize="large" routerLink="/editor" title="Start with an empty project">Skip</a>
           <button nz-button nzType="primary" (click)="createProject()">Create Project</button>
         </div>
       </div>
     </div>
+
+  </nz-spin>
+</div>
 
     <ng-template #volumeIcon>
       <i nz-icon style="font-size: 18px;" title="set volume">
@@ -127,4 +126,3 @@
         </svg>
       </i>
     </ng-template>
-  </nz-spin>

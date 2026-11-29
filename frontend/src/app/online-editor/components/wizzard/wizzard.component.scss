@@ -1,12 +1,14 @@
+@use "../../../../variables" as *;
+
 nz-select {
     width: 100%;
 }
 
 ::ng-deep .werckmeister-wizzard .ant-progress {
     position: fixed;
-    top: -10px;
+    top: -12px;
     z-index: 100;
-    left: 0px;
+    left: 2px;
 }
 
 textarea {
@@ -44,6 +46,34 @@ svg.prefix-icon {
     display: flex;
     flex-wrap: nowrap;
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: baseline;
+}
+// same look as the editor: dark area below the shared header
+.werckmeister-wizzard {
+    min-height: 100vh;
+    background-color: $edDark;
+    color: #ccc;
+}
+
+// full width with the padding the page had before
+.wizzard-main {
+    padding: 25px;
+}
+
+.intro {
+    margin-bottom: 0.5em;
+    h2 {
+        color: white;
+        margin-bottom: 0.2em;
+    }
+    p {
+        margin: 0;
+        opacity: 0.8;
+        font-size: 0.75em;
+    }
+}
+
+.labels, .label {
+    color: #aaa;
 }
