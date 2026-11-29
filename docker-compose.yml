@@ -10,7 +10,11 @@
 
 services:
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        # website with the werckmeister pages, empty = same domain (set in Coolify)
+        WEBSITE_URL: ${WEBSITE_URL:-}
     restart: unless-stopped
     depends_on:
       backend:

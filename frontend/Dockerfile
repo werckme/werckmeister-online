@@ -6,6 +6,10 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# URL of the website with the werckmeister pages (Showcase / Back To Mainpage links).
+# Empty = same domain. Set in Coolify as environment variable WEBSITE_URL (see docker-compose.yml).
+ARG WEBSITE_URL=""
+RUN sed -i "s|websiteUrl: ''|websiteUrl: '${WEBSITE_URL}'|" src/environments/environment.docker.ts
 RUN npx ng build --configuration production,docker
 
 FROM nginx:1.27-alpine

@@ -1,4 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { environment } from 'src/environments/environment';
+
+const websiteUrl = environment.websiteUrl.replace(/\/+$/, '');
 
 export type AppHeaderMode = 'editor' | 'wizzard';
 
@@ -28,9 +31,9 @@ export class AppHeaderComponent {
 	@Output() play = new EventEmitter<void>();
 	@Output() stop = new EventEmitter<void>();
 
-	/** links to the website the app is part of */
-	readonly mainPageUrl = '/werckmeister';
-	readonly showcaseUrl = '/werckmeister/showcase';
+	/** links back to the website (environment.websiteUrl) */
+	readonly mainPageUrl = `${websiteUrl}/werckmeister`;
+	readonly showcaseUrl = `${websiteUrl}/werckmeister/showcase`;
 
 	get isEditor(): boolean {
 		return this.mode === 'editor';
