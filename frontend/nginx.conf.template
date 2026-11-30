@@ -43,7 +43,8 @@ server {
     location ~ ^/(manual|getting-started|code-extension|showcase|getwerckmeister|vst)/?$ {
         return 301 /werckmeister/$1/$is_args$args;
     }
-    location ~ ^/(resources|examples|creator)/?$ { return 301 /werckmeister/showcase/; }
+    location ~ ^/(resources|examples)/?$ { return 301 /werckmeister/showcase/; }
+    location ~ ^/creator/?$ { return 301 /werckmeister/creator/$is_args$args; }
     location ~ ^/(contact|extras)/?$ { return 301 /werckmeister/; }
 
     # --- everything else: the website ----------------------------------------
