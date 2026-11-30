@@ -1,0 +1,60 @@
+# werckme.org: the angular app (online editor, wizzard), the backend api and
+# the werckmeister pages of the website.
+#
+# The werckmeister pages are built with astro and served by the website
+# (SITE_UPSTREAM, e.g. https://beastybobs.com). Everything that is not part of
+# the angular app is passed through to it, so werckme.org/werckmeister and
+# beastybobs.com/werckmeister show the same pages.
+#
+# This file is a template of the nginx image: ${SITE_UPSTREAM} is replaced
+# with the environment variable when the container starts.
+server {
+    listen 80;
+    # redirects with relative locations: keep the scheme and host of the browser
+    absolute_redirect off;
+    root /usr/share/nginx/html;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json application/wasm image/svg+xml;
+
+    # backend container (docker-compose.yml), /api/ prefix is stripped
+    location /api/ {
+        proxy_pass http://backend:1337/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # the backend accepts workspaces up to 2 MB
+        client_max_body_size 3m;
+    }
+
+    # --- angular app ---------------------------------------------------------
+    # its routes, see app-routing.module.ts
+    location = /editor  { try_files /index.html =404; }
+    location = /wizzard { try_files /index.html =404; }
+    # its build output and assets
+    location ~ ^/(main|polyfills|styles|chunk)-[A-Za-z0-9]+\.(js|css)$ { try_files $uri =404; }
+    location /assets/ { try_files $uri =404; }
+    location /media/  { try_files $uri =404; }
+    location = /favicon.ico { try_files $uri =404; }
+
+    # --- links of the former angular site ------------------------------------
+    # (the website uses trailing slashes: /werckmeister/manual/)
+    location = / { return 301 /werckmeister/; }
+    location ~ ^/(manual|getting-started|code-extension|showcase|getwerckmeister|vst)/?$ {
+        return 301 /werckmeister/$1/$is_args$args;
+    }
+    location ~ ^/(resources|examples|creator)/?$ { return 301 /werckmeister/showcase/; }
+    location ~ ^/(contact|extras)/?$ { return 301 /werckmeister/; }
+
+    # --- everything else: the website ----------------------------------------
+    location / {
+        proxy_pass ${SITE_UPSTREAM};
+        proxy_ssl_server_name on;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # redirects of the website (e.g. adding a trailing slash) stay on this
+        # domain, the website answers them with http://<its domain>/...
+        proxy_redirect ~^https?://[^/]+(/.*)$ $1;
+    }
+}

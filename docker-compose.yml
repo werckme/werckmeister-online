@@ -15,6 +15,10 @@ services:
       args:
         # website with the werckmeister pages, empty = same domain (set in Coolify)
         WEBSITE_URL: ${WEBSITE_URL:-}
+    environment:
+      # the website with the werckmeister pages, all paths that are not part
+      # of the angular app are passed through to it (see frontend/nginx.conf.template)
+      SITE_UPSTREAM: ${SITE_UPSTREAM:-https://beastybobs.com}
     restart: unless-stopped
     depends_on:
       backend:
