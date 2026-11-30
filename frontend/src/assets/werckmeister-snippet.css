@@ -15,3 +15,7 @@
 .wm-player-fetching #fetching {
     font-size: 16px;
 }
+/* "powered by" link: site link color from the palette (src/colors.less) */
+.whomai a {
+    color: var(--wm-color-link);
+}

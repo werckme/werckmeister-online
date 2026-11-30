@@ -1,1 +1,1 @@
-https://werckme.github.io/editor?wid=FMWWaHtzHYPQ
+https://werckme.org/editor?wid=FMWWaHtzHYPQ

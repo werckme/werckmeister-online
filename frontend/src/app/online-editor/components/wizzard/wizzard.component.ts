@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { IMetaData, ISoundFont, IStyleFile, IStyleFileInfo, WizzardService } from 'src/app/services/wizzard.service';
-import * as _ from 'lodash';
+import _ from 'lodash';
 import { AWorkspacePlayerComponent, ICompilerError, PlayerState } from '../online-editor/AWorkspacePlayerComponent';
 import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { text as mainSheetText } from './main.sheet';
@@ -82,9 +82,10 @@ class WizzardConfig {
 }
 
 @Component({
-	selector: 'app-wizzard',
-	templateUrl: './wizzard.component.html',
-	styleUrls: ['./wizzard.component.scss']
+    selector: 'app-wizzard',
+    templateUrl: './wizzard.component.html',
+    styleUrls: ['./wizzard.component.scss'],
+    standalone: false
 })
 export class WizzardComponent extends AWorkspacePlayerComponent implements AfterViewInit, OnDestroy {
 	public selectedGenre: string;

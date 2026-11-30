@@ -6,7 +6,9 @@ export const environment = {
   production: false,
   defaultMidiport: 1,
   workspaceStorage: 'http://localhost:1337',
-  githubApi: 'https://api.github.com'
+  githubApi: 'https://api.github.com',
+  // the website with the werckmeister pages (astro dev server)
+  websiteUrl: 'http://localhost:4321'
 };
 
 /*

@@ -1,4 +1,4 @@
-import { ViewContainerRef } from "@angular/core";
+import { inject, NgZone, ViewContainerRef } from "@angular/core";
 import { NzNotificationService } from "ng-zorro-antd/notification";
 
 export interface IEditorElement extends HTMLElement {
@@ -45,6 +45,9 @@ export abstract class AWorkspacePlayerComponent {
     private _playerPrepareProgressPercent: number | null = null;
     protected initialProgressPercent = 5;
     public abstract workspaceEl: ViewContainerRef;
+    // the workspace web component calls back outside of angular's zone
+    // (player/audio events), so the callbacks are run inside it to update the view
+    private ngZone = inject(NgZone);
 
     public get isPlaying(): boolean {
         return this.playerState !== PlayerState.Stopped;
@@ -86,22 +89,24 @@ export abstract class AWorkspacePlayerComponent {
     }
 
     protected initWorkspace() {
-        this.workspaceComponent.onError = this.onCompilerError.bind(this);
-        this.workspaceComponent.onCompiled = this.onWerckCompiled.bind(this);
-        this.workspaceComponent.onStateChanged = this.onPlayerStateChanged.bind(this);
+        const inZone = <T extends unknown[]>(callback: (...args: T) => void) =>
+            (...args: T) => this.ngZone.run(() => callback.apply(this, args));
+        this.workspaceComponent.onError = inZone(this.onCompilerError);
+        this.workspaceComponent.onCompiled = inZone(this.onWerckCompiled);
+        this.workspaceComponent.onStateChanged = inZone(this.onPlayerStateChanged);
         let numberOfTasks = 0;
         this.workspaceComponent.getPlayerImpl().playerTaskVisitor = {
-            newTasks: (tasks) => {
+            newTasks: inZone((tasks: unknown[]) => {
                 numberOfTasks = tasks.length;
                 this._playerPrepareProgressPercent = 0;
-            },
-            done: (task) => {
+            }),
+            done: inZone((task: unknown) => {
                 const progress = 100 / (numberOfTasks || 1);
                 this._playerPrepareProgressPercent += progress;
-            },
-            message: (text: string, title?: string) => {
+            }),
+            message: inZone((text: string, title?: string) => {
                 this.notification.info(title || "", text)
-            }
+            })
         };
     }
 

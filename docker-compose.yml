@@ -1,0 +1,60 @@
+# werckmeister-online: frontend (nginx), backend (express), MongoDB.
+#
+# Only the frontend is reachable from outside. It serves the site and
+# proxies /api/ to the backend. Backend and database stay internal.
+#
+# Coolify: use the "Docker Compose" build pack and assign the domain to
+# the frontend service (port 80).
+# Local: docker compose up --build, then http://localhost:8080
+# (the port comes from docker-compose.override.yml, which Coolify doesn't use)
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # website with the werckmeister pages, empty = same domain (set in Coolify)
+        WEBSITE_URL: ${WEBSITE_URL:-}
+    environment:
+      # the website with the werckmeister pages, all paths that are not part
+      # of the angular app are passed through to it (see frontend/nginx.conf.template)
+      SITE_UPSTREAM: ${SITE_UPSTREAM:-https://beastybobs.com}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/werckmeister-online
+    healthcheck:
+      # GET /health also queries the database; the image has no curl, node 22 has fetch
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:1337/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo-data:

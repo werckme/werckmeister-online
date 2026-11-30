@@ -1,34 +1,15 @@
- @import "../../../../variables.scss";
+@use "../../../../variables" as *;
 
 $selectedFile: rgb(55, 55, 61);
 .editor-main {
     display: flex;
 }
 
-
 ::ng-deep .werckmeister-online-editor .ant-progress {
     position: fixed;
     top: -12px;
     z-index: 100;
     left: 2px;
-}
-
-.transport-display {
-    input {
-        font-family: "Roboto Condensed";
-        font-size: 39px;
-        text-align: right;
-        height: 53px;
-        width: 77px;
-        color: white;
-        margin-top: 7px;
-        text-align: center;
-        background: none;
-        border: 2px solid white;
-        &:disabled {
-            opacity: 0.7;
-        }
-    }
 }
 
 .filelist {
@@ -68,14 +49,6 @@ werckmeister-editor {
     }
 }
 
-.werckmeister-online-editor.is-dirty {
-    .has-dirty-workspace-mark {
-        &::after {
-            content: '*';
-        }
-    }
-}
-
 .new-file-list {
     padding: 0px;
     li {
@@ -111,73 +84,6 @@ werckmeister-editor {
 ::ng-deep .werckmeister-online-editor .filemenu {
     .ant-btn > .anticon + span {
         margin-left: 0px;
-    }
-}
-
-.logo {
-    height: 65px;
-    margin: 0 0px 0 15px;
-    margin-left: 0px;
-}
-
-nz-header {
-    padding: 0;
-    height: 67px;
-    background-color: $edDarker;
-}
-
-.top-menu {
-    display: flex;
-    justify-content: space-between;
-}
-
-.right-side {
-    margin-top: 9px;
-    margin-right: 1em;
-    font-size: 16px;
-    a {
-        color: white;
-        & + a {
-            &::before {
-                content: '|';
-                margin: 0 10px;
-            }
-        }
-    }
-}
-
-#editor-navbar {
-    background: $edDarker;
-    border-bottom: none;
-    white-space: nowrap;
-    button {
-        color: white;
-        i {
-            margin-right: 0px;
-        }
-        &:hover, &:focus {
-            color: white;
-        }
-    }
-    li.ant-menu-item-selected {
-        color: white;
-        border-bottom: 2px solid transparent;
-    }
-    li:hover {
-        border-bottom: 2px solid $activeColor
-    }
-    #last-item {
-        transition: none;
-        position: absolute;
-        right: 0;
-        top: 13px;
-        &:hover {
-            color: white;
-            border: none;
-        }
-        a {
-            color: white;
-        }
     }
 }
 
