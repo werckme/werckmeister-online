@@ -1,0 +1,68 @@
+-- TITLE: 16 Mark and Jump
+-- BY: Traditional
+-- DESCRIPTION: "Twinkle, Twinkle, Little Star" (traditional), A B A with a coda
+-- #tutorial #jumps #conditional-jumps #4/4
+-- [Manual: markjump](https://www.werckme.org/manual#markjump)
+
+device: MyDevice _isType=webPlayer _useFont="FluidR3-GM";
+instrumentDef: piano   _onDevice=MyDevice _ch=0 _pc=0;
+instrumentDef: bass    _onDevice=MyDevice _ch=4 _pc=32;
+instrumentConf: piano   volume 80 pan 50;
+instrumentConf: bass    volume 80 pan 50;
+using "/chords/default.chords";
+
+tempo: 100;
+
+-- Form:  A  B  (jump back to A)  A  (jump to the coda)  Coda
+--   /mark: name/                  sets a mark
+--   /jump: name/                  jumps to a mark
+--   /jump: name _ignore=1/        ignores the jump the first time
+--
+-- Jumps happen while compiling, not while playing back: every jump writes
+-- the jumped over part again into the MIDI file. To prevent huge MIDI files,
+-- a single jump can be performed at most 200 times.
+
+[
+instrument: piano;
+{
+    /mark: begin/
+    c'4 c' g' g' | a' a' g'2 | f'4 f' e' e' | d' d' c'2 |
+    /jump: coda _ignore=1/
+    g'4 g' f' f' | e' e' d'2 | g'4 g' f' f' | e' e' d'2 |
+    /jump: begin/
+    /mark: coda/
+    f'4 f' e' e' | d'2 d' | c'1 |
+}
+]
+
+[
+template: piano;
+instrument: piano;
+{
+    \p
+    <I, III, V,>4 & & & |
+}
+]
+
+[
+template: bass;
+instrument: bass;
+{
+    I,,2 V,, |
+}
+]
+
+-- Every voice has its own marks and jumps, so the chords need them too.
+[
+type: accomp;
+{
+    /template: piano bass/
+    /mark: begin/
+    C | F C | F C | G C |
+    /jump: coda _ignore=1/
+    C G | C G | C G | C G |
+    /jump: begin/
+    /mark: coda/
+    F C | G | C |
+}
+]

@@ -1,0 +1,60 @@
+-- TITLE: 12 Mods
+-- BY: Samba Godschynski
+-- DESCRIPTION: A boogie line, first played straight, then with the swing mod.
+-- #tutorial #mod-swing #mod-staccato #note-tags #4/4
+-- [Manual: mods](https://www.werckme.org/manual#mods)
+
+device: MyDevice _isType=webPlayer _useFont="FluidR3-GM";
+instrumentDef: piano   _onDevice=MyDevice _ch=0 _pc=0;
+instrumentDef: drums   _onDevice=MyDevice _ch=9 _pc=0;
+instrumentConf: piano   volume 80 pan 50;
+instrumentConf: drums   volume 80 pan 50;
+using "/pitchmaps/defaultMIDI.pitchmap";
+
+-- Mods are lua scripts, which change the events of a voice.
+-- Some come with Werckmeister, see the "lua/mods" folder.
+using "/lua/mods/swing.lua";
+using "/lua/mods/staccato.lua";
+
+tempo: 130;
+
+lineC = c,8 e, g, a, bb, a, g, e,;
+lineF = f,8 a, c d eb d c a,;
+
+[
+instrument: piano;
+{ -- left hand
+    >"lineC"1 | >"lineF"1 | >"lineC"1 | >"lineC"1 |
+    -- from here on, every second eighth is played a bit later
+    /mod: swing _offset=67/
+    >"lineC"1 | >"lineF"1 | >"lineC"1 | >"lineC"1 |
+    <c, g,>1 |
+}
+{ -- right hand
+    -- "stac"@ adds a tag to an event, a mod can use it to filter events.
+    -- Here only the tagged chords are played staccato.
+    /mod: staccato _forTag=stac/
+    r4 "stac"@<e g bb>4 r4 "stac"@<e g bb>4 | r4 "stac"@<eb f a>4 r4 "stac"@<eb f a>4 |
+    r4 "stac"@<e g bb>4 r4 "stac"@<e g bb>4 | r4 "stac"@<e g bb>4 r4 "stac"@<e g bb>4 |
+    r4 "stac"@<e g bb>4 r4 "stac"@<e g bb>4 | r4 "stac"@<eb f a>4 r4 "stac"@<eb f a>4 |
+    r4 "stac"@<e g bb>4 r4 "stac"@<e g bb>4 | r4 "stac"@<e g bb>4 r4 "stac"@<e g bb>4 |
+    <e g bb>1 |
+}
+]
+
+[
+instrument: drums;
+{
+    -- mods can be combined: staccato keeps the swung hihat notes short
+    /mod: staccato/
+    h8 h h h h h h h | % | % | % |
+    /mod: swing _offset=67/
+    h8 h h h h h h h | % | % | % |
+    "cy"1 |
+}
+{
+    o4 x o x | % | % | % |
+    o4 x o x | % | % | % |
+    o1 |
+}
+]

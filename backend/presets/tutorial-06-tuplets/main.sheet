@@ -1,0 +1,25 @@
+-- TITLE: 06 Tuplets
+-- BY: Maurice Ravel
+-- DESCRIPTION: "Boléro" (Maurice Ravel, 1928), the snare drum ostinato
+-- #tutorial #triplets #repeats #3/4
+-- [Manual: tuplets](https://www.werckme.org/manual#tuplets)
+
+device: MyDevice _isType=webPlayer _useFont="FluidR3-GM";
+instrumentDef: drums   _onDevice=MyDevice _ch=9 _pc=0;
+instrumentConf: drums   volume 80 pan 50;
+
+tempo: 72;
+
+-- Tuplets: notes in parentheses followed by a duration.
+--   (d16 d d)8   three sixteenths in the time of one eighth (triplet)
+
+[
+instrument: drums;
+{
+    -- d,, is the snare drum of a General MIDI drum set (MIDI note 38)
+    \pp
+    /signature: 3 4/
+    d,,8 (d,,16 d,, d,,)8 d,,8 (d,,16 d,, d,,)8 d,,8 d,,8 |
+    d,,8 (d,,16 d,, d,,)8 d,,8 (d,,16 d,, d,,)8 (d,,16 d,, d,,)8 (d,,16 d,, d,,)8 :(x4)|
+}
+]

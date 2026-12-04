@@ -1,0 +1,30 @@
+-- TITLE: 07 Drums
+-- BY: Samba Godschynski
+-- DESCRIPTION: A basic rock beat with a fill
+-- #tutorial #pitchmap-symbols #repeats #volta-brackets #4/4
+-- [Manual: write-for-drums](https://www.werckme.org/manual#write-for-drums)
+
+device: MyDevice _isType=webPlayer _useFont="FluidR3-GM";
+instrumentDef: drums   _onDevice=MyDevice _ch=9 _pc=0;
+instrumentConf: drums   volume 80 pan 50;
+
+-- A pitchmap gives names (aliases) to pitches, see drums.pitchmap:
+--   o = bass drum, x = snare, h = hihat, h' = open hihat,
+--   m' m m, = high, middle and low tom, "cy" = crash cymbal
+-- Single character aliases need no quotes, longer ones do ("cy").
+using "./drums.pitchmap";
+
+tempo: 100;
+
+[
+instrument: drums;
+{ -- voice 1: hihat and cymbals
+    "cy"8 h h h h h h h | h8 h h h h h h h | %
+    |^1 h8 h h h h h h'4 :|^2 r1 | "cy"1 |
+}
+{ -- voice 2: bass drum, snare and toms
+    o4 x o x | o4 x o8 o x4 | o4 x o x
+    |^1 o4 x o8 o x4
+    :|^2 x16 x x x m' m' m' m' m m m m m, m, m, m, | o1 |
+}
+]

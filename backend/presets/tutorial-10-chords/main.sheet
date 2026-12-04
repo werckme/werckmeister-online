@@ -1,0 +1,60 @@
+-- TITLE: 10 Chords
+-- BY: Samba Godschynski
+-- DESCRIPTION: A boogie woogie blues, with its own chord definitions: blues.chords
+-- #tutorial #triplets #repeats #4/4
+-- [Manual: chords](https://www.werckme.org/manual#chords)
+
+device: MyDevice _isType=webPlayer _useFont="FluidR3-GM";
+instrumentDef: piano   _onDevice=MyDevice _ch=0 _pc=0;
+instrumentDef: bass    _onDevice=MyDevice _ch=4 _pc=32;
+instrumentDef: drums   _onDevice=MyDevice _ch=9 _pc=0;
+instrumentConf: piano   volume 80 pan 50;
+instrumentConf: bass    volume 80 pan 50;
+instrumentConf: drums   volume 80 pan 50;
+using "/pitchmaps/defaultMIDI.pitchmap";
+using "./blues.chords";
+
+tempo: 120;
+
+-- The sixth (VI) is an adjunct degree of X7, see blues.chords.
+-- "!VI" forces it to be played.
+[
+template: piano;
+instrument: piano;
+{ -- left hand: fifth and sixth alternating, the typical boogie figure
+    (<I, V,>4 &8)4 (<I, !VI,>4 &8)4 (<I, V,>4 &8)4 (<I, !VI,>4 &8)4 |
+}
+{ -- right hand: third and seventh on 2 and 4
+    r4 <III VII>4 r4 <III VII>4 |
+}
+]
+
+[
+template: bass;
+instrument: bass;
+{
+    (I,,4 III,,8)4 (V,,4 !VI,,8)4 (VII,,4 !VI,,8)4 (V,,4 III,,8)4 |
+}
+]
+
+[
+template: drums;
+instrument: drums;
+{
+    (h4 h8)4 (h4 h8)4 (h4 h8)4 (h4 h8)4 |
+}
+{
+    o4 x o x |
+}
+]
+
+[
+type: accomp;
+{
+    /template: piano bass drums/
+    C7 | F7 | C7 | C7 |
+    F7 | F7 | C7 | C7 |
+    G7 | F7 | C7 | G7 :|
+    C7 |
+}
+]

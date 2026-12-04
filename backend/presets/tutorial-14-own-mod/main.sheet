@@ -1,0 +1,61 @@
+-- TITLE: 14 Own Mod
+-- BY: Traditional
+-- DESCRIPTION: "Greensleeves" (traditional). The melody is played twice, the second time doubled by an own mod: doubling.lua
+-- #tutorial #custom-lua-mod #time-signature-change #3/4
+-- [Manual: mods](https://www.werckme.org/manual#mods)
+
+device: MyDevice _isType=webPlayer _useFont="FluidR3-GM";
+instrumentDef: guitar  _onDevice=MyDevice _ch=3 _pc=24;
+instrumentDef: lead    _onDevice=MyDevice _ch=7 _pc=73;
+instrumentConf: guitar  volume 70 pan 35;
+instrumentConf: lead    volume 75 pan 45;
+using "/chords/default.chords";
+using "/lua/mods/guitarStroke.lua";
+-- include the own mod
+using "./doubling.lua";
+
+tempo: 90;
+
+[
+instrument: lead;
+{
+    /signature: 1 4/
+    a4 |
+    /signature: 3 4/
+    c'2 d'4 | e'4. f'8 e'4 | d'2 b4 | g4. a8 b4 |
+    c'2 a4  | a4. g#8 a4   | b2 g#4 | e2 a4     |
+    c'2 d'4 | e'4. f'8 e'4 | d'2 b4 | g4. a8 b4 |
+    c'4. b8 a4 | g#4. f#8 g#4 | a2. | r2 a4 |
+    -- second time: every note is doubled one octave below
+    -- (negative values need quotes)
+    /mod: doubling _interval="-12" _velocity=60/
+    c'2 d'4 | e'4. f'8 e'4 | d'2 b4 | g4. a8 b4 |
+    c'2 a4  | a4. g#8 a4   | b2 g#4 | e2 a4     |
+    c'2 d'4 | e'4. f'8 e'4 | d'2 b4 | g4. a8 b4 |
+    c'4. b8 a4 | g#4. f#8 g#4 | a2. | r2. |
+}
+]
+
+-- the accompaniment: a template and the chords
+[
+template: guitar;
+instrument: guitar;
+{
+    /mod: guitarStroke _value=16/
+    <I,, V,, I, III, V, I>2. |
+}
+]
+
+[
+type: accomp;
+{
+    /template: guitar/
+    /signature: 1 4/
+    r4 |
+    /signature: 3 4/
+    A- | C | G | E- | A- | E | E | A- |
+    A- | C | G | E- | A- | E | A- | A- |
+    A- | C | G | E- | A- | E | E | A- |
+    A- | C | G | E- | A- | E | A- |
+}
+]

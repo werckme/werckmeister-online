@@ -1,0 +1,35 @@
+-- TITLE: 01 A Simple Melody
+-- BY: Ludwig van Beethoven
+-- DESCRIPTION: "Ode to Joy" (Ludwig van Beethoven, 9th Symphony)
+-- #tutorial #4/4
+-- [Manual: write-melodies](https://www.werckme.org/manual#write-melodies)
+
+device: MyDevice _isType=webPlayer _useFont="FluidR3-GM";
+instrumentDef: piano   _onDevice=MyDevice _ch=0 _pc=0;
+instrumentConf: piano   volume 80 pan 50;
+
+tempo: 120;
+
+[ -- begin of a track
+instrument: piano;
+{ -- begin of a voice
+    e4 e f g | g f e d | c c d e | e4. d8 d2 |
+    e4 e f g | g f e d | c c d e | d4. c8 c2 |
+
+    -- Octaves:
+    --   "c" is the middle C,
+    --   a comma "," moves a note one octave down,
+    --   a single quote "'" moves it one octave up.
+    -- Here the "g," at the end of the line jumps down below the middle C.
+    d4 d e c | d e8 f e4 c | d e8 f e4 d | c d g,2 |
+
+    -- Accidentals: "#" raises a note by a half step, "b" lowers it.
+    -- A tie "~" connects two notes into one longer note.
+    e4 e f g | g f e d | c c d e | d4. c8 c2~ | c4
+
+    -- "r" is a rest. It has a duration just like a note.
+    r4 r2 |
+
+    g4 f# g a | b c' d' e'8 f#' | g'1 |
+} -- end of a voice
+] -- end of a track

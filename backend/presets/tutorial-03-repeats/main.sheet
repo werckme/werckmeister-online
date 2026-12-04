@@ -1,0 +1,51 @@
+-- TITLE: 03 Repeats
+-- BY: Traditional
+-- DESCRIPTION: "Frère Jacques" (traditional) as a canon in three parts
+-- #tutorial #repeats #4/4
+-- [Manual: repeats](https://www.werckme.org/manual#repeats)
+
+device: MyDevice _isType=webPlayer _useFont="FluidR3-GM";
+instrumentDef: piano   _onDevice=MyDevice _ch=0 _pc=0;
+instrumentDef: bass    _onDevice=MyDevice _ch=4 _pc=32;
+instrumentDef: lead    _onDevice=MyDevice _ch=7 _pc=73;
+instrumentConf: piano   volume 80 pan 50;
+instrumentConf: bass    volume 80 pan 50;
+instrumentConf: lead    volume 75 pan 45;
+
+tempo: 110;
+
+-- Repeats:
+--   %    repeats the previous bar
+--   :|   jumps back to the last |: (or to the beginning)
+--   :|:  ends one repeated section and starts the next one
+--        (":| |:" would add an empty bar)
+--
+-- Note: a repeat plays the exact same events again. Notes without a duration
+-- keep the duration which is valid at that point.
+-- E.g. in "c4 d e c | e f g2 | % |" the repeated "e" and "f" will be played
+-- as half notes. That's why every repeated bar below starts with a duration
+-- value, e.g. "e4 f g2".
+
+[
+instrument: lead;
+{
+    c'4 d' e' c' | % |: e'4 f' g'2 :|: g'8 a' g' f' e'4 c' :|: c'4 g c'2 :|
+}
+]
+
+[
+instrument: piano;
+{
+    -- =2= is a rest over two bars, the second part starts in bar 3
+    =2= |
+    c4 d e c | % |: e4 f g2 :|: g8 a g f e4 c :|: c4 g, c2 :|
+}
+]
+
+[
+instrument: bass;
+{
+    =4= |
+    c,4 d, e, c, | % |: e,4 f, g,2 :|: g,8 a, g, f, e,4 c, :|: c,4 g,, c,2 :|
+}
+]

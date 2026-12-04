@@ -1,0 +1,39 @@
+-- TITLE: 11 Phrases
+-- BY: Ludwig van Beethoven
+-- DESCRIPTION: "Für Elise" (Ludwig van Beethoven), the beginning
+-- #tutorial #time-signature-change #3/8
+-- [Manual: phrases](https://www.werckme.org/manual#phrases)
+
+device: MyDevice _isType=webPlayer _useFont="FluidR3-GM";
+instrumentDef: piano   _onDevice=MyDevice _ch=0 _pc=0;
+instrumentConf: piano   volume 80 pan 50;
+
+tempo: 70;
+
+-- A phrase is a named sequence of events, without bar lines.
+motif = e'16 d#' e' b d' c';
+leftHandA = a,,16 e, a,;
+leftHandE = e,,16 e, g#,;
+
+-- Use a phrase:
+--   >"name"duration    the phrase is stretched to fit the duration
+--   >>"name"duration   the phrase is cut off (or filled with rests)
+
+[
+instrument: piano;
+{ -- right hand
+    -- the upbeat: only the first two notes of the motif
+    /signature: 1 8/
+    >>"motif"8 |
+    /signature: 3 8/
+    >"motif"4. | a8 r16 c e a | b8 r16 e g# b | c'8 r16 e e' d#' |
+    >"motif"4. | a8 r16 c e a | b8 r16 e c' b | a4. |
+}
+{ -- left hand
+    /signature: 1 8/
+    r8 |
+    /signature: 3 8/
+    r4. | >"leftHandA"8. r8. | >"leftHandE"8. r8. | >"leftHandA"8. r8. |
+    r4. | >"leftHandA"8. r8. | >"leftHandE"8. r8. | >"leftHandA"8. r8. |
+}
+]
